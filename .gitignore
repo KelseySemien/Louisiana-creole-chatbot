@@ -1,0 +1,37 @@
+# Virtual environments
+venv/
+env/
+.venv/
+ENV/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.pycache/
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Packaging and distribution
+dist/
+build/
+*.egg-info/
+*.exe
+
+# Logs and data
+*.log
+*.pkl
+*.pickle
+
+# Jupyter notebooks
+.ipynb_checkpoints/
+*.ipynb
