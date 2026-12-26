@@ -35,3 +35,6 @@ build/
 # Jupyter notebooks
 .ipynb_checkpoints/
 *.ipynb
+._*
+.env
+node_modules/
