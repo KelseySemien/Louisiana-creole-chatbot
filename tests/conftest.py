@@ -18,6 +18,7 @@ PAIRS = [
     {"english": "bread", "creole": "Pen"},
     {"english": "good", "creole": "Bon"},
     {"english": "no", "creole": "Non"},
+    {"english": "and", "creole": "ak"},
 ]
 
 

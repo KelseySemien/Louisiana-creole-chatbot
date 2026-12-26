@@ -48,6 +48,11 @@ def resource_path(relative_path):
     
     return os.path.join(base_path, relative_path)
 
+# Words that negate. If one of these appears in the input and the dictionary has
+# no entry for it, word-by-word translation would flip the sentence's meaning.
+NEGATORS = {"no", "not", "nor", "never", "n't", "cannot"}
+
+
 class CreoleTranslator:
     """
     Simple rule-based translator using NLTK for preprocessing.
@@ -113,9 +118,14 @@ class CreoleTranslator:
         return text.lower().split()
     
     def _remove_stopwords(self, tokens):
-        """Remove stopwords if NLTK is available."""
+        """Remove stopwords if NLTK is available.
+
+        A stopword that has its own dictionary entry ("no", "and", "on", ...) is
+        kept: dropping it would silently delete part of the meaning.
+        """
         if NLTK_AVAILABLE and self.stop_words:
-            return [t for t in tokens if t not in self.stop_words]
+            return [t for t in tokens
+                    if t not in self.stop_words or t in self.word_match]
         return tokens
     
     def _stem(self, tokens):
@@ -152,6 +162,13 @@ class CreoleTranslator:
         
         # Strategy 3: Word-by-word translation
         tokens = self._tokenize(text_lower)
+
+        # A negator we cannot translate would otherwise vanish and leave an
+        # affirmative translation of a negative sentence ("not good" -> "Bon").
+        # Refuse rather than return the opposite meaning.
+        if any(t in NEGATORS and t not in self.word_match for t in tokens):
+            return "Mo pa konprann (I don't understand)", 0.0
+
         tokens = self._remove_stopwords(tokens)
         
         translations = []

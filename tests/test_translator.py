@@ -54,13 +54,29 @@ def test_empty_input(translator, text):
     assert translator.translate(text) == ("No input provided", 0.0)
 
 
-# Known bugs. strict=True makes these fail once a bug is fixed, so the
-# marker gets removed and they become ordinary regression tests.
+# Negation
 
-@pytest.mark.xfail(strict=True, reason="'no' is an NLTK stopword and is dropped")
 def test_negation_is_not_dropped(translator):
     translation, _ = translator.translate("no water")
-    assert "Non" in translation
+    assert translation == "Non Dlo"
+
+
+def test_stopword_with_a_dictionary_entry_is_kept(translator):
+    assert translator.translate("bread and water")[0] == "Pen ak Dlo"
+
+
+def test_untranslatable_negator_is_not_silently_dropped(translator):
+    # "not" has no entry. The old behaviour returned "Bon" (affirmative).
+    assert translator.translate("not good") == (UNKNOWN, 0.0)
+
+
+@pytest.mark.parametrize("text", ["never water", "i cannot find bread"])
+def test_other_untranslatable_negators_refuse(translator, text):
+    assert translator.translate(text) == (UNKNOWN, 0.0)
+
+
+# Known bugs. strict=True makes these fail once a bug is fixed, so the
+# marker gets removed and they become ordinary regression tests.
 
 
 @pytest.mark.xfail(strict=True, reason="phrase tier matches input that is a fragment of a phrase")
