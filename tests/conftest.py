@@ -7,6 +7,37 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
+import nltk  # noqa: E402
+
+# The translator needs all three. CI downloads the same set.
+NLTK_RESOURCES = {
+    "punkt": "tokenizers/punkt",
+    "punkt_tab": "tokenizers/punkt_tab",
+    "stopwords": "corpora/stopwords",
+}
+
+
+def _ensure_nltk_data():
+    missing = []
+    for package, path in NLTK_RESOURCES.items():
+        try:
+            nltk.data.find(path)
+        except LookupError:
+            nltk.download(package, quiet=True)
+            try:
+                nltk.data.find(path)
+            except LookupError:
+                missing.append(package)
+    if missing:
+        raise pytest.UsageError(
+            f"NLTK data missing and could not be downloaded: {', '.join(missing)}. "
+            f"Run: python -m nltk.downloader {' '.join(NLTK_RESOURCES)}"
+        )
+
+
+# Must run before translator_nltk is imported: it loads stopwords at construction.
+_ensure_nltk_data()
+
 from translator_nltk import NLTK_AVAILABLE, CreoleTranslator  # noqa: E402
 
 # A small fixed vocabulary, so tier tests don't change when the dataset grows.

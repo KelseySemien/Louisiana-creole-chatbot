@@ -37,8 +37,7 @@ cd louisiana-creole-chatbot
 pip install -r requirements.txt
 
 # Download NLTK data (first time only)
-python -c "import nltk; nltk.download('punkt')"
-python -c "import nltk; nltk.download('stopwords')"
+python -m nltk.downloader punkt punkt_tab stopwords
 
 # Run the chatbot
 python src/translator_nltk.py
