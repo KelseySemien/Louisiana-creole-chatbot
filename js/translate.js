@@ -107,7 +107,7 @@ export const SEARCH_TERMS = {
 };
 
 // Grammar words that the page doesn't explain.
-const GRAMMAR_WORDS = new Set(["a", "an", "the"]);
+const GRAMMAR_WORDS = new Set(["the"]);
 
 // Searches are compared in lowercase, but "I" is always a capital in English.
 export const shownTerm = (term) => term.replace(/(^| )i(?= |$)/g, "$1I");
@@ -116,18 +116,20 @@ export const shownTerm = (term) => term.replace(/(^| )i(?= |$)/g, "$1I");
 
 // "ours" isn't more than one "our", and "news" isn't more than one "new".
 const NOT_PLURALS = new Set(["news", "hers", "ours", "yours", "theirs", "goods", "means", "always", "perhaps", "besides"]);
-const F_PLURALS = { leaves: "leaf", knives: "knife", lives: "life", wives: "wife", wolves: "wolf", halves: "half", calves: "calf", shelves: "shelf", loaves: "loaf", thieves: "thief", hooves: "hoof" };
+const IRREGULAR_PLURALS = {
+  children: "child", men: "man", women: "woman", people: "person", feet: "foot", teeth: "tooth", mice: "mouse", geese: "goose",
+  leaves: "leaf", knives: "knife", lives: "life", wives: "wife", wolves: "wolf", halves: "half", calves: "calf", shelves: "shelf", loaves: "loaf", thieves: "thief", hooves: "hoof",
+};
 
 // Possible singulars of the last word, best first: "babies" -> baby. It doesn't correct spelling.
 export function singulars(text) {
   const [, start, word] = text.match(/^(.*?)([^ -]*)$/);
-  if (word.length < 4 || !/[^sui']s$/.test(word) || NOT_PLURALS.has(word)) return [];
-  const found = [];
-  if (F_PLURALS[word]) found.push(F_PLURALS[word]);
-  if (word.endsWith("ies")) found.push(`${word.slice(0, -3)}y`);
-  found.push(word.slice(0, -1));
-  if (/(s|x|z|ch|sh|o)es$/.test(word)) found.push(word.slice(0, -2));
-  return found.map((singular) => start + singular);
+  const found = Object.hasOwn(IRREGULAR_PLURALS, word) ? [start + IRREGULAR_PLURALS[word]] : [];
+  if (word.length < 4 || !/[^sui']s$/.test(word) || NOT_PLURALS.has(word)) return found;
+  if (word.endsWith("ies")) found.push(`${start}${word.slice(0, -3)}y`);
+  found.push(start + word.slice(0, -1));
+  if (/(s|x|z|ch|sh|o)es$/.test(word)) found.push(start + word.slice(0, -2));
+  return found;
 }
 
 // ---------- Questions such as "How do you say dog?" ----------
