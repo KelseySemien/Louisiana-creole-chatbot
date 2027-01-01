@@ -2,6 +2,7 @@
 import * as logic from "./logic.js";
 import { createProgress } from "./progress.js";
 import * as translate from "./translate.js";
+import { howItWorks } from "./how-it-works.js";
 
 const main = document.getElementById("main");
 const live = document.getElementById("live");
@@ -514,6 +515,7 @@ function about() {
     h("p", {}, "All the Creole here comes from ", h("cite", {}, creole(bookName), `: ${subtitle}`), ` (${edition}) by N.A. Wendte, Oliver Mayeux and Herbert Wiltz. The authors dedicated the book to the public domain. They were not involved in making this app and have not endorsed it.`),
     h("p", {}, "The lesson explanations and topic groupings were written for this app."),
     h("p", {}, "The Translate page looks words up in the book's glossary and lesson word lists. It runs in your browser, so what you type isn't sent anywhere."),
+    h("p", {}, h("a", { href: "#/how-it-works" }, "How it works"), " explains how the app was built and why it doesn't use AI translation."),
     h("h2", {}, "Spelling and usage vary"),
     h("p", {}, "Louisiana Creole differs from place to place and from family to family. You may hear or see other words, sounds and spellings than the ones here. This app follows the book's spelling."),
     h("h2", {}, "Awaiting review"),
@@ -529,6 +531,7 @@ function route() {
   document.querySelector("dialog")?.close();
   const [, unitNumber, page] = location.hash.match(/^#\/unit\/(\d+)(?:\/(\w+))?$/) ?? [];
   if (location.hash === "#/about") return about();
+  if (location.hash === "#/how-it-works") return show("How it works", howItWorks(h, creole));
   if (location.hash === "#/translate") return translator();
   const index = data.units.findIndex((unit) => unit.number === Number(unitNumber));
   if (index < 0) return home();

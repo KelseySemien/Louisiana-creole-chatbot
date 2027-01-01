@@ -1,7 +1,22 @@
 # Learn Kouri-Vini
 
-A small web app that teaches first words and phrases in Louisiana Creole
-(Kouri-Vini) to complete beginners.
+**[Open the live app](https://kelseysemien.github.io/Louisiana-creole-chatbot/)**
+
+A free web app that teaches first words and phrases in Louisiana Creole
+(Kouri-Vini), an endangered language, to complete beginners.
+
+- **One source:** all the Creole comes from one public domain book. If the book
+  doesn't have a word, the app says so instead of guessing.
+- **AI translation tested, then left out:** two public models were tested on 471
+  sentence pairs. AI translation stays out of the app until a fluent speaker rates
+  its output. [How it works](https://kelseysemien.github.io/Louisiana-creole-chatbot/#/how-it-works)
+  explains the results and their limits.
+- **Not reviewed yet:** no fluent speaker has checked the app, so there may be
+  mistakes.
+
+[Kelsey Semien](https://github.com/KelseySemien) designed and directed this project and
+made the final decisions. AI coding tools wrote the code and ran the tests under
+Kelsey's direction.
 
 ## What it does
 
