@@ -47,7 +47,17 @@ book has the word only in "It's raining cats and dogs". Every result shows its p
 of speech, if the book gives one, and its page number.
 
 If the exact word isn't found, it tries a simple English singular, such as "dogs" to
-"dog", and says so. It doesn't correct spelling.
+"dog", or one of a few everyday words with the same meaning, such as "thank you" to
+"thanks". It says "Showing results for" when it does this. The words are listed in
+`SEARCH_TERMS` in `js/translate.js`. It doesn't correct spelling.
+
+In word-by-word results:
+
+- "To eat" is one term and finds only verbs. Elsewhere, "to" is its own word.
+- "Am", "is" and "are" show every entry for "to be". The page doesn't choose one.
+- "A", "an" and "the" are marked as grammar words the page doesn't cover.
+
+Entries the book calls "rare" come last.
 
 "Not", "don't" and similar words find *pa*, which the book calls a "negative marker"
 (page 55). The page explains that *pa* makes a sentence negative, but it doesn't build
@@ -71,7 +81,7 @@ entry notes both pages. The lessons, flashcards and quizzes don't use this file.
 - The app doesn't show two things until a fluent speaker reviews them: the book's word
   for "Italian", and the meaning "colored (of people)" of the word for "color". Both
   stay in the file, with the reason.
-- Ten swear words and sexual terms have a "Strong language" label.
+- Twelve entries have a "Strong language" label, and seven have "May be rude".
 - `data/glossary-review.csv` is the sheet for the reviewer. Hidden and labeled entries
   come first, then everyday words, then the rest.
 
