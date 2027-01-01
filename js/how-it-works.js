@@ -92,7 +92,7 @@ export function howItWorks(h, creole) {
       "The two groups of sentences come mostly from different sources, which may explain part of the difference between them."),
 
     h("h2", {}, "About the developer"),
-    p("I'm Kelsey Semien. I designed and directed this project, and built it with AI coding tools."),
+    p("I'm Kelsey Semien. I designed and directed this project and made the final decisions. AI coding tools wrote the code and ran the tests under my direction."),
     h("ul", {},
       h("li", {}, a("https://github.com/KelseySemien", "Kelsey Semien on GitHub")),
       h("li", {}, a("https://www.linkedin.com/in/kelsey-semien-08153470/", "Kelsey Semien on LinkedIn"))),

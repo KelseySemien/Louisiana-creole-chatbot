@@ -14,8 +14,9 @@ A free web app that teaches first words and phrases in Louisiana Creole
 - **Not reviewed yet:** no fluent speaker has checked the app, so there may be
   mistakes.
 
-Designed and directed by [Kelsey Semien](https://github.com/KelseySemien), and built
-with AI coding tools.
+[Kelsey Semien](https://github.com/KelseySemien) designed and directed this project and
+made the final decisions. AI coding tools wrote the code and ran the tests under
+Kelsey's direction.
 
 ## What it does
 

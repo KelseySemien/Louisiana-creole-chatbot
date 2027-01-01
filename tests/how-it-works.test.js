@@ -52,7 +52,9 @@ test("the word counts match the data", () => {
   assert.ok(text.includes(`${entries.length.toLocaleString("en-US")} word list entries`));
 });
 
-test("the page credits the paper and links to the developer", () => {
+test("the page credits the paper, says how AI tools were used, and links to the developer", () => {
+  assert.ok(text.includes("I'm Kelsey Semien. I designed and directed this project and made the final decisions. " +
+    "AI coding tools wrote the code and ran the tests under my direction."));
   const links = nodes.filter((n) => n.tag === "a").map((n) => n.attributes.href);
   for (const href of ["https://aclanthology.org/2025.wmt-1.28.pdf", "https://github.com/KelseySemien",
     "https://www.linkedin.com/in/kelsey-semien-08153470/"]) assert.ok(links.includes(href), href);
