@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { askedFor, buildIndex, keysFor, partName, search, simplify } from "../js/translate.js";
+import { NEGATIVES, askedFor, buildIndex, isNegativeMarker, keysFor, partName, search, shownEnglish, simplify, singulars } from "../js/translate.js";
 
 const { entries } = JSON.parse(readFileSync(new URL("../data/glossary.json", import.meta.url)));
 const index = buildIndex(entries);
@@ -47,7 +47,7 @@ test("other text is looked up one word at a time, and every word is accounted fo
 test("“no” and “not” are never dropped", () => {
   for (const text of ["I do not like cats", "I don't like cats", "I dont like cats", "How do you say I don't like cats?"]) {
     const result = find(text);
-    assert.ok([...result.words.map((w) => w.word), ...result.missing].includes("not"), text);
+    assert.ok(result.words.some((w) => w.word === "do not"), text);
   }
   assert.ok(find("I have no dog").words.some((w) => w.word === "no"));
   assert.deepEqual(pages("I'm not well"), [["Mo pa byin", 4]]);
@@ -86,9 +86,121 @@ test("hyphens, brackets and slashes in the book can be typed either way", () => 
   assert.ok(keysFor("to look (at)").includes("look") && keysFor("to look (at)").includes("look at"));
 });
 
+const shownBy = (result) => [...result.entries, ...result.words.flatMap((w) => w.entries)];
+const printedBy = (result) => shownBy(result).map((e) => e.printed);
+
+test("“Italian” is held for review, never shown, and not reported as missing from the book", () => {
+  const hidden = entries.filter((e) => e.hidden_pending_review);
+  assert.deepEqual(hidden.map((e) => e.printed), ["Dégo; dégo"]);
+  assert.ok(hidden[0].review_reason);
+  for (const text of ["Italian", "ITALIAN!", "Italians", "How do you say Italian?"]) {
+    const result = find(text);
+    assert.equal(result.kind, "held", text);
+    assert.deepEqual(shownBy(result), [], text);
+  }
+  const sentence = find("an old Italian house");
+  assert.deepEqual(sentence.held, ["italian"]);
+  assert.equal(sentence.missing.includes("italian"), false);
+  assert.equal(shownBy(sentence).some((e) => e.hidden_pending_review), false);
+});
+
+test("no search term at all brings up a hidden entry or a hidden meaning", () => {
+  for (const key of index.keys()) {
+    for (const entry of shownBy(find(key))) {
+      assert.ok(!entry.hidden_pending_review, key);
+      for (const meaning of entry.hidden_meanings ?? []) assert.ok(!shownEnglish(entry).includes(meaning), key);
+    }
+  }
+});
+
+test("“color” is shown without the meaning that is waiting for review", () => {
+  const [entry, ...others] = find("color").entries;
+  assert.equal(others.length, 0);
+  assert.equal(entry.printed, "koulœr, koulè");
+  assert.equal(shownEnglish(entry), "color");
+  assert.equal(entry.english, "color, colored (of people)"); // the book's text stays in the data
+  assert.equal(find("colors").entries[0], entry);
+  assert.equal(find("colored").kind, "held");
+  assert.equal(shownEnglish(entries.find((e) => e.printed === "pwason")), "fish");
+});
+
+test("negative words find “pa”, shown as the book prints it", () => {
+  for (const text of ["not", "don't", "don’t", "dont", "do not", "doesn't", "How do you say not?"]) {
+    const result = find(text);
+    assert.deepEqual(result.entries.map((e) => [e.printed, e.english, e.source_page]), [["pa", "negative marker", 55]], text);
+    assert.ok(isNegativeMarker(result.entries[0]));
+  }
+  for (const text of ["can't", "cannot", "won't", "isn't", "didn't", "ain't", "wouldn't"]) {
+    assert.ok(printedBy(find(text)).includes("pa"), text);
+  }
+  const pa = entries.find((e) => e.printed === "pa");
+  assert.deepEqual(pa.meanings, ["negative marker"]); // "not" is a search term, not added to the book's meaning
+});
+
+test("the rest of a negative contraction is still accounted for", () => {
+  assert.deepEqual(find("can't").missing, ["can"]);
+  assert.deepEqual(find("won't").missing, ["will"]);
+});
+
+test("“I don't like dogs” gives separate words, with the negative and the singular", () => {
+  for (const text of ["I don't like dogs", "I do not like dogs.", "how do you say I don't like dogs"]) {
+    const result = find(text);
+    assert.equal(result.kind, "separate-words", text);
+    assert.deepEqual(result.words.map((w) => [w.word, w.shownFor]), [["i", null], ["do not", null], ["like", null], ["dogs", "dog"]], text);
+    assert.deepEqual(result.missing, [], text);
+  }
+});
+
+test("negative words that aren't matched can still trigger the warning", () => {
+  for (const word of ["nobody", "none", "neither"]) {
+    assert.ok(find(`${word} dog`).missing.includes(word), word);
+    assert.ok(NEGATIVES.has(word), word);
+  }
+  // Even if "pa" were taken out of the word list
+  const withoutPa = buildIndex(entries.filter((e) => !isNegativeMarker(e)));
+  for (const text of ["I don't like dogs", "I can't swim", "it is not a dog"]) {
+    assert.ok(search(text, withoutPa).missing.some((word) => NEGATIVES.has(word)), text);
+  }
+});
+
+test("a simple singular is tried only if the exact word isn't found", () => {
+  const cases = { dogs: "dog", houses: "house", horses: "horse", potatoes: "potato", berries: "berry", knives: "knife", leaves: "leaf", "sweet potatoes": "sweet potato" };
+  for (const [plural, singular] of Object.entries(cases)) {
+    assert.equal(find(plural).shownFor, singular, plural);
+    assert.deepEqual(find(plural).entries, find(singular).entries, plural);
+  }
+  assert.equal(singulars("babies")[0], "baby");
+  for (const exact of ["glasses", "shoes", "beans", "always", "boss"]) {
+    assert.equal(find(exact).shownFor, null, exact);
+    assert.ok(find(exact).entries.length > 0, exact);
+  }
+});
+
+test("“cats” and “babies” aren't in the book in any form", () => {
+  for (const text of ["cats", "cat", "babies", "baby"]) assert.equal(find(text).kind, "none", text);
+});
+
+test("singulars don't change words that aren't plurals, and don't guess at spelling", () => {
+  for (const word of ["news", "ours", "this", "bus", "glass", "famous", "dogz", "hosue"]) assert.deepEqual(singulars(word), [], word);
+});
+
+test("one word never brings up a longer phrase", () => {
+  assert.equal(printedBy(find("do")).includes("Kèl djòb to gin/fé?"), false);
+  assert.equal(printedBy(find("plant")).includes("margo"), false);
+});
+
+test("strong language is labeled", () => {
+  assert.deepEqual(entries.filter((e) => e.label).map((e) => e.printed).sort(), [
+    "chu", "fé (li) shiyé", "kawènn", "klouk", "koké, kok", "lamærd", "Lamærd!", "Mènn tô chu!", "pa in lamærd", "shiyé, shiy",
+  ].sort());
+  const words = /\b(shit|ass|fuck|genitalia|make love)\b/i;
+  for (const e of entries) if (words.test(e.english)) assert.equal(e.label, "Strong language", e.id);
+});
+
 test("every entry with a meaning can be found by typing that meaning", () => {
-  for (const entry of entries) {
+  for (const entry of entries.filter((e) => !e.hidden_pending_review)) {
     for (const meaning of entry.meanings) {
+      if (entry.hidden_meanings?.includes(meaning)) continue;
       const whole = find(meaning.replace(/\([^)]*\)/g, " ").replace(/\/\S+/g, "")); // "was/were": type the first
       if (whole.kind === "empty") continue; // a note in brackets and nothing else
       assert.ok(whole.entries.includes(entry), `${entry.id} ${meaning}`);

@@ -25,10 +25,16 @@ SENTENCES = {
 }
 # Grammar notes, not English words someone would look up.
 NO_MEANINGS = {"-chin/-kin, -chènn/-kènn"}
-# For the page to show. The rest of the entry stays exactly as printed.
-CAUTIONS = {
-    "Dégo; dégo": "It resembles an English insult for Italian people. Ask a fluent speaker before using this word.",
-    "koulœr, koulè": "In English, calling people “colored” is outdated and offensive. Ask a fluent speaker before using this word for people.",
+# What the app holds back, labels or asks a speaker about. The book's own text is never changed.
+# Entries the app never shows until a fluent speaker has reviewed them, and why.
+HIDDEN = {"Dégo; dégo": "Resembles an English insult for Italian people."}
+# Single meanings the app doesn't show until they are reviewed, and why.
+HIDDEN_MEANINGS = {
+    "koulœr, koulè": (["colored (of people)"], "In English, calling people “colored” is outdated and offensive."),
+}
+# Entries whose English or Creole is a swear word or sexual term.
+STRONG = {
+    "chu", "fé (li) shiyé", "kawènn", "klouk", "koké, kok", "lamærd", "Lamærd!", "Mènn tô chu!", "pa in lamærd", "shiyé, shiy",
 }
 
 
@@ -172,8 +178,13 @@ def entry(number, kind, page, printed, part, english):
         "translation_source": "book",
         "speaker_reviewed": False,
     }
-    if printed in CAUTIONS:
-        made["caution"] = CAUTIONS[printed]
+    if printed in HIDDEN:
+        made["hidden_pending_review"] = True
+        made["review_reason"] = HIDDEN[printed]
+    if printed in HIDDEN_MEANINGS:
+        made["hidden_meanings"], made["review_reason"] = HIDDEN_MEANINGS[printed]
+    if printed in STRONG:
+        made["label"] = "Strong language"
     return made
 
 
@@ -210,7 +221,7 @@ def main():
         "rows_read": {"glossary": sum(e["section"] == "glossary" for e in entries), "lessons": len(lessons)},
         "field_guide": "printed and english are exactly as in the book. creole and variants spell out its brackets and slashes. "
                        "part_of_speech is null where the book gives none. pair marks two words with two meanings, in the same order. "
-                       "No entry has been reviewed by a fluent speaker.",
+                       "hidden_pending_review entries and hidden_meanings are not shown in the app; review_reason says why. No entry has been reviewed by a fluent speaker.",
     }
     lines = ",\n".join("  " + json.dumps(e, ensure_ascii=False) for e in entries)
     OUT.write_text('{\n "source": ' + json.dumps(source, ensure_ascii=False, indent=2) + ',\n "entries": [\n' + lines + "\n ]\n}\n",

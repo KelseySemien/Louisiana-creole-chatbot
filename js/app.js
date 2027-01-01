@@ -428,37 +428,47 @@ async function translator() {
 
 const inQuotes = (words) => words.map((word) => `“${word}”`).join(", ");
 
+const AWAITING_REVIEW = "The book's word for this is awaiting review by a fluent speaker.";
+
 // Turns a search result into a one-line summary for screen readers, and the screen content.
-function answer({ kind, term, entries, words, missing }) {
+function answer({ kind, term, shownFor, entries, words, missing, held }) {
+  const showingFor = shownFor && `Showing results for “${shownFor}”.`;
   if (kind === "empty") {
     const summary = "Type an English word or phrase first.";
     return { summary, content: [h("p", {}, summary)] };
   }
+  if (kind === "held") {
+    return { summary: AWAITING_REVIEW, content: [h("h2", {}, `“${shownFor ?? term}”`), h("p", {}, AWAITING_REVIEW)] };
+  }
   if (kind === "none") {
     const title = `“${term}” isn't in the book`;
     return { summary: title, content: [h("h2", {}, title),
-      h("p", {}, "Nothing in the book's word lists matches. Check the spelling, or try the basic form of the word, such as “dog” instead of “dogs”.")] };
+      h("p", {}, "Nothing in the book's word lists matches. Check the spelling, or try another word with a similar meaning.")] };
   }
   const reviewed = h("p", { class: "soft small" }, "From the book. A fluent speaker hasn't reviewed these entries yet.");
   if (kind === "separate-words") {
     const title = "Words found one at a time";
     const warning = "These are separate words, not a translated sentence.";
-    const negative = missing.filter((word) => word === "not" || word === "no");
+    const negative = missing.filter((word) => translate.NEGATIVES.has(word));
     return {
-      summary: `${title}. ${warning}${missing.length ? ` Not in the book: ${missing.join(", ")}.` : ""}`,
+      summary: [`${title}.`, warning, missing.length && `Not in the book: ${missing.join(", ")}.`,
+        held.length && `Awaiting review: ${held.join(", ")}.`].filter(Boolean).join(" "),
       content: [
         h("h2", {}, title),
         h("p", { class: "notice" }, h("strong", {}, warning)),
         missing.length > 0 && h("p", {}, h("strong", {}, "Not in the book as single words: "), `${inQuotes(missing)}.`),
         negative.length > 0 && h("p", {}, `Without ${inQuotes(negative)}, the words below can suggest the opposite of what you typed.`),
         reviewed,
-        ...words.flatMap((found) => [h("h3", {}, `“${found.word}”`), entryList(found.entries)]),
+        ...held.flatMap((word) => [h("h3", {}, `“${word}”`), h("p", {}, AWAITING_REVIEW)]),
+        ...words.flatMap((found) => [h("h3", {}, `“${found.word}”`),
+          found.shownFor && h("p", {}, `Showing results for “${found.shownFor}”.`), entryList(found.entries)]),
       ].filter(Boolean),
     };
   }
   const count = entries.length > 1 ? `${entries.length} entries` : "1 entry";
-  const title = `“${term}”: ${count} in the book`;
-  return { summary: title, content: [h("h2", {}, title), reviewed, entryList(entries)] };
+  const title = `“${shownFor ?? term}”: ${count} in the book`;
+  return { summary: [showingFor, title].filter(Boolean).join(" "),
+    content: [h("h2", {}, title), showingFor && h("p", {}, showingFor), reviewed, entryList(entries)].filter(Boolean) };
 }
 
 const entryList = (entries) => h("ul", { class: "cards" }, entries.map(entryCard));
@@ -468,11 +478,13 @@ function entryCard(entry) {
   const lessonPages = [...new Set(entry.also_in_lessons.map((place) => place.source_page))];
   const where = entry.section === "glossary" ? `Book page ${entry.source_page}, glossary` : `Book page ${entry.source_page}, lesson word list`;
   return h("li", { class: "card word" },
+    entry.label && h("p", {}, h("span", { class: "tag" }, entry.label)),
     h("p", { class: "word-creole" }, ...formList(forms)),
     entry.part_of_speech && h("p", { class: "soft" }, translate.partName(entry.part_of_speech)),
-    h("p", { class: "word-english" }, entry.english),
+    h("p", { class: "word-english" }, translate.shownEnglish(entry)),
+    translate.isNegativeMarker(entry) && h("p", {}, creole("pa"), " makes a sentence negative. This page can't build negative sentences for you."),
+    entry.hidden_meanings && h("p", { class: "small" }, "The book gives another meaning, which is awaiting review by a fluent speaker."),
     entry.pair && h("p", {}, "The book lists these as a pair, with the meanings in the same order."),
-    entry.caution && h("p", {}, h("strong", {}, "Take care: "), entry.caution),
     forms.join(", ") !== entry.printed && h("p", { class: "small" }, "Printed in the book as ", creole(entry.printed), "."),
     h("p", { class: "soft small" }, where,
       lessonPages.length > 0 && `. Also on page${lessonPages.length > 1 ? "s" : ""} ${lessonPages.join(" and ")}`));
