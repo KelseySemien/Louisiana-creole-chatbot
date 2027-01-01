@@ -254,13 +254,39 @@ test("“am”, “is” and “are” show every “to be” entry with its not
   }
 });
 
-test("“a”, “an” and “the” are grammar words, not words missing from the book", () => {
+test("“a” and “an” show the book's “one, a(n)” entry, alone or in a sentence", () => {
+  const one = [["in, ènn, œn", "one, a(n)", 37]];
+  const details = (found) => found.entries.map((e) => [e.printed, e.english, e.source_page]);
+  for (const word of ["a", "an"]) {
+    assert.deepEqual(details(find(word)), one, word);
+    const sentence = find(`I see ${word} dog`);
+    assert.deepEqual(details(sentence.words.find((w) => w.word === word)), one, word);
+    assert.deepEqual(sentence.grammar, [], word);
+  }
+});
+
+test("“the” is a grammar word, not a word missing from the book", () => {
   const result = find("the man and a dog and an egg");
-  assert.deepEqual(result.grammar, ["the", "a", "an"]);
+  assert.deepEqual(result.grammar, ["the"]);
   assert.deepEqual(result.missing, []);
-  assert.deepEqual(result.words.map((w) => w.word), ["man", "and", "dog", "egg"]);
+  assert.deepEqual(result.words.map((w) => w.word), ["man", "and", "a", "dog", "an", "egg"]);
   assert.equal(find("the").kind, "grammar");
   assert.deepEqual(find("the xylophone").missing, ["xylophone"]);
+});
+
+test("common irregular plurals find their singular if the book has it", () => {
+  const cases = { children: "child", men: "man", women: "woman", people: "person", feet: "foot", geese: "goose" };
+  for (const [plural, singular] of Object.entries(cases)) {
+    assert.equal(find(plural).shownFor, singular, plural);
+    assert.ok(find(plural).entries.length > 0, plural);
+    assert.deepEqual(find(plural).entries, find(singular).entries, plural);
+  }
+  const words = find("my children have big feet").words;
+  assert.deepEqual(words.filter((w) => w.shownFor).map((w) => [w.word, w.shownFor]), [["children", "child"], ["feet", "foot"]]);
+  // The book prints "Tooth, teeth", so this is an exact match.
+  assert.deepEqual([find("teeth").shownFor, pages("teeth")], [null, [["Den", 12]]]);
+  // The book has no "mouse".
+  for (const text of ["mice", "mouse"]) assert.equal(find(text).kind, "none", text);
 });
 
 test("entries the book calls rare come last", () => {
