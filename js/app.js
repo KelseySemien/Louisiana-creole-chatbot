@@ -1,6 +1,7 @@
 // Draws the screens. The rules live in logic.js; saving lives in progress.js.
 import * as logic from "./logic.js";
 import { createProgress } from "./progress.js";
+import * as translate from "./translate.js";
 
 const main = document.getElementById("main");
 const live = document.getElementById("live");
@@ -376,6 +377,107 @@ function feedback({ item, type, direction }, { correct, reason, matched }) {
     showNote && h("p", {}, ...noteText(item.note)));
 }
 
+// ---------- Translate ----------
+
+let glossary; // loaded the first time the page is opened
+
+async function loadGlossary() {
+  const response = await fetch("data/glossary.json");
+  if (!response.ok) throw new Error(`HTTP ${response.status}`);
+  return translate.buildIndex((await response.json()).entries);
+}
+
+async function translator() {
+  const isOpen = () => location.hash === "#/translate";
+  if (!glossary) {
+    show("Translate", h("p", {}, "Loading the word list…"));
+    try {
+      glossary = await loadGlossary();
+    } catch (error) {
+      console.error(error);
+      if (isOpen()) {
+        show("The word list didn't load",
+          h("p", {}, "Check your connection and try again. The lessons still work."),
+          h("div", { class: "row" }, button("Try again", translator, true), link("#/", "All units")));
+      }
+      return;
+    }
+    if (!isOpen()) return; // they moved to another page while it loaded
+  }
+
+  const input = h("input", {
+    type: "text", id: "english", lang: "en", maxlength: translate.MAX_LENGTH, "aria-describedby": "english-hint",
+    autocomplete: "off", autocapitalize: "none", enterkeyhint: "search",
+  });
+  const results = h("div");
+  show("Translate",
+    h("p", {}, "Look up English words and short phrases in the book's word lists. This page can't translate new sentences."),
+    h("form", {
+      onsubmit: (event) => {
+        event.preventDefault();
+        const { summary, content } = answer(translate.search(input.value, glossary));
+        results.replaceChildren(...content);
+        announce(summary);
+      },
+    },
+    h("label", { for: "english" }, "English word or phrase"), input,
+    h("p", { id: "english-hint", class: "soft small" }, "For example: “fish”, “good morning” or “How do you say dog?”"),
+    h("button", { type: "submit", class: "button main" }, "Look it up")),
+    results);
+}
+
+const inQuotes = (words) => words.map((word) => `“${word}”`).join(", ");
+
+// Turns a search result into a one-line summary for screen readers, and the screen content.
+function answer({ kind, term, entries, words, missing }) {
+  if (kind === "empty") {
+    const summary = "Type an English word or phrase first.";
+    return { summary, content: [h("p", {}, summary)] };
+  }
+  if (kind === "none") {
+    const title = `“${term}” isn't in the book`;
+    return { summary: title, content: [h("h2", {}, title),
+      h("p", {}, "Nothing in the book's word lists matches. Check the spelling, or try the basic form of the word, such as “dog” instead of “dogs”.")] };
+  }
+  const reviewed = h("p", { class: "soft small" }, "From the book. A fluent speaker hasn't reviewed these entries yet.");
+  if (kind === "separate-words") {
+    const title = "Words found one at a time";
+    const warning = "These are separate words, not a translated sentence.";
+    const negative = missing.filter((word) => word === "not" || word === "no");
+    return {
+      summary: `${title}. ${warning}${missing.length ? ` Not in the book: ${missing.join(", ")}.` : ""}`,
+      content: [
+        h("h2", {}, title),
+        h("p", { class: "notice" }, h("strong", {}, warning)),
+        missing.length > 0 && h("p", {}, h("strong", {}, "Not in the book as single words: "), `${inQuotes(missing)}.`),
+        negative.length > 0 && h("p", {}, `Without ${inQuotes(negative)}, the words below can suggest the opposite of what you typed.`),
+        reviewed,
+        ...words.flatMap((found) => [h("h3", {}, `“${found.word}”`), entryList(found.entries)]),
+      ].filter(Boolean),
+    };
+  }
+  const count = entries.length > 1 ? `${entries.length} entries` : "1 entry";
+  const title = `“${term}”: ${count} in the book`;
+  return { summary: title, content: [h("h2", {}, title), reviewed, entryList(entries)] };
+}
+
+const entryList = (entries) => h("ul", { class: "cards" }, entries.map(entryCard));
+
+function entryCard(entry) {
+  const forms = [entry.creole, ...entry.variants];
+  const lessonPages = [...new Set(entry.also_in_lessons.map((place) => place.source_page))];
+  const where = entry.section === "glossary" ? `Book page ${entry.source_page}, glossary` : `Book page ${entry.source_page}, lesson word list`;
+  return h("li", { class: "card word" },
+    h("p", { class: "word-creole" }, ...formList(forms)),
+    entry.part_of_speech && h("p", { class: "soft" }, translate.partName(entry.part_of_speech)),
+    h("p", { class: "word-english" }, entry.english),
+    entry.pair && h("p", {}, "The book lists these as a pair, with the meanings in the same order."),
+    entry.caution && h("p", {}, h("strong", {}, "Take care: "), entry.caution),
+    forms.join(", ") !== entry.printed && h("p", { class: "small" }, "Printed in the book as ", creole(entry.printed), "."),
+    h("p", { class: "soft small" }, where,
+      lessonPages.length > 0 && `. Also on page${lessonPages.length > 1 ? "s" : ""} ${lessonPages.join(" and ")}`));
+}
+
 // ---------- About ----------
 
 function about() {
@@ -386,6 +488,7 @@ function about() {
     h("h2", {}, "Where the words come from"),
     h("p", {}, "All the Creole here comes from ", h("cite", {}, creole(bookName), `: ${subtitle}`), ` (${edition}) by N.A. Wendte, Oliver Mayeux and Herbert Wiltz. The authors dedicated the book to the public domain. They were not involved in making this app and have not endorsed it.`),
     h("p", {}, "The lesson explanations and topic groupings were written for this app."),
+    h("p", {}, "The Translate page looks words up in the book's glossary and lesson word lists. It runs in your browser, so what you type isn't sent anywhere."),
     h("h2", {}, "Spelling and usage vary"),
     h("p", {}, "Louisiana Creole differs from place to place and from family to family. You may hear or see other words, sounds and spellings than the ones here. This app follows the book's spelling."),
     h("h2", {}, "Awaiting review"),
@@ -401,6 +504,7 @@ function route() {
   document.querySelector("dialog")?.close();
   const [, unitNumber, page] = location.hash.match(/^#\/unit\/(\d+)(?:\/(\w+))?$/) ?? [];
   if (location.hash === "#/about") return about();
+  if (location.hash === "#/translate") return translator();
   const index = data.units.findIndex((unit) => unit.number === Number(unitNumber));
   if (index < 0) return home();
   const unit = data.units[index];
