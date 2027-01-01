@@ -43,12 +43,16 @@ It works by fixed rules, not AI, and runs in your browser. It tries, in order:
    words, not a translated sentence". Words not found are listed too.
 
 A search has to match a whole meaning in the book. "Cat" finds nothing, because the
-book has the word only in "It's raining cats and dogs". Words like "no" and "not"
-are never skipped. Every result shows its part of speech, if the book gives one,
-and its page number.
+book has the word only in "It's raining cats and dogs". Every result shows its part
+of speech, if the book gives one, and its page number.
 
-It doesn't correct spelling, and it doesn't recognize plurals or other forms of a
-word unless the book lists them.
+If the exact word isn't found, it tries a simple English singular, such as "dogs" to
+"dog", and says so. It doesn't correct spelling.
+
+"Not", "don't" and similar words find *pa*, which the book calls a "negative marker"
+(page 55). The page explains that *pa* makes a sentence negative, but it doesn't build
+negative sentences. If a negative word isn't found, the page warns that the remaining
+words can suggest the opposite meaning.
 
 ### The word list
 
@@ -64,6 +68,12 @@ entry notes both pages. The lessons, flashcards and quizzes don't use this file.
   were compared with pictures of the book's pages. There were no differences. A
   sample of 50 can still miss errors in up to about 6% of entries.
 - That check covers copying only. No fluent speaker has reviewed the entries.
+- The app doesn't show two things until a fluent speaker reviews them: the book's word
+  for "Italian", and the meaning "colored (of people)" of the word for "color". Both
+  stay in the file, with the reason.
+- Ten swear words and sexual terms have a "Strong language" label.
+- `data/glossary-review.csv` is the sheet for the reviewer. Hidden and labeled entries
+  come first, then everyday words, then the rest.
 
 ## Where the content comes from
 
@@ -82,7 +92,7 @@ Do not add content from the 2020 second edition. Its terms are non-commercial.
   because the book doesn't translate them. They are labelled in the app and left
   out of quizzes.
 - The Translate page knows only the words in one book. Some common words, such as
-  "cat" and "not", aren't listed there as single words.
+  "cat" and "baby", aren't listed there as single words.
 - There is no audio.
 - The app follows one book's spelling. Other communities spell and say things
   differently.
@@ -104,9 +114,11 @@ Do not add content from the 2020 second edition. Its terms are non-commercial.
 | `index.html`, `css/`, `js/` | The app. Plain HTML, CSS and JavaScript |
 | `data/lessons.json` | All the lesson content |
 | `data/glossary.json` | The word list for the Translate page |
+| `data/glossary-review.csv` | The word list as a sheet for a reviewer |
 | `data/review-list.csv` | The same content as a sheet for a reviewer |
 | `scripts/make-review-list.mjs` | Rebuilds the review sheet after a content change |
 | `scripts/make_glossary.py` | Rebuilds the word list from the book. Needs Python and `pymupdf` |
+| `scripts/make-glossary-review.mjs` | Rebuilds the word list's review sheet |
 | `tests/` | Tests for the app |
 | `legacy/` | The original course project, a Python translator with unverified translations |
 
