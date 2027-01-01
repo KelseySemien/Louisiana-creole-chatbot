@@ -70,3 +70,10 @@ test("the review sheet has every entry once, with hidden and labeled ones first"
   assert.deepEqual(groups, ["Hidden", "Labeled", "Everyday word", "In a lesson word list", "Rest of the glossary"]);
   for (const text of Object.keys(QUESTIONS)) assert.ok(printed(text), text);
 });
+
+test("the review sheet asks the speaker about every labeled word, and the two left unlabeled", () => {
+  const rows = glossaryReviewCsv({ entries }).trim().split("\r\n");
+  const asks = (e) => rows.find((row) => row.split(",")[1] === e.id).includes("?");
+  for (const e of entries.filter((e) => e.label)) assert.ok(asks(e), e.printed);
+  for (const text of ["kaka", "pisé, pipi"]) assert.ok(QUESTIONS[text] && asks(printed(text)), text);
+});

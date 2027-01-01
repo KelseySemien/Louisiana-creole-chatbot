@@ -428,10 +428,14 @@ async function translator() {
 
 const inQuotes = (words) => words.map((word) => `“${word}”`).join(", ");
 
+const GRAMMAR_WORD = "This page doesn't cover this grammar word.";
 const AWAITING_REVIEW = "The book's word for this is awaiting review by a fluent speaker.";
 
 // Turns a search result into a one-line summary for screen readers, and the screen content.
-function answer({ kind, term, shownFor, entries, words, missing, held }) {
+function answer({ kind, entries, words, held, grammar, ...result }) {
+  const shownFor = result.shownFor;
+  const term = translate.shownTerm(result.term);
+  const missing = result.missing.map(translate.shownTerm);
   const showingFor = shownFor && `Showing results for “${shownFor}”.`;
   if (kind === "empty") {
     const summary = "Type an English word or phrase first.";
@@ -439,6 +443,9 @@ function answer({ kind, term, shownFor, entries, words, missing, held }) {
   }
   if (kind === "held") {
     return { summary: AWAITING_REVIEW, content: [h("h2", {}, `“${shownFor ?? term}”`), h("p", {}, AWAITING_REVIEW)] };
+  }
+  if (kind === "grammar") {
+    return { summary: GRAMMAR_WORD, content: [h("h2", {}, `“${term}”`), h("p", {}, GRAMMAR_WORD)] };
   }
   if (kind === "none") {
     const title = `“${term}” isn't in the book`;
@@ -452,24 +459,30 @@ function answer({ kind, term, shownFor, entries, words, missing, held }) {
     const negative = missing.filter((word) => translate.NEGATIVES.has(word));
     return {
       summary: [`${title}.`, warning, missing.length && `Not in the book: ${missing.join(", ")}.`,
+        grammar.length && `Grammar words this page doesn't cover: ${grammar.join(", ")}.`,
         held.length && `Awaiting review: ${held.join(", ")}.`].filter(Boolean).join(" "),
       content: [
         h("h2", {}, title),
         h("p", { class: "notice" }, h("strong", {}, warning)),
         missing.length > 0 && h("p", {}, h("strong", {}, "Not in the book as single words: "), `${inQuotes(missing)}.`),
+        ...grammar.map((word) => h("p", {}, h("strong", {}, `“${word}”: `), GRAMMAR_WORD)),
         negative.length > 0 && h("p", {}, `Without ${inQuotes(negative)}, the words below can suggest the opposite of what you typed.`),
         reviewed,
         ...held.flatMap((word) => [h("h3", {}, `“${word}”`), h("p", {}, AWAITING_REVIEW)]),
-        ...words.flatMap((found) => [h("h3", {}, `“${found.word}”`),
-          found.shownFor && h("p", {}, `Showing results for “${found.shownFor}”.`), entryList(found.entries)]),
+        ...words.flatMap((found) => [h("h3", {}, `“${translate.shownTerm(found.word)}”`),
+          found.shownFor && h("p", {}, `Showing results for “${found.shownFor}”.`), toBeNote(found), entryList(found.entries)]),
       ].filter(Boolean),
     };
   }
   const count = entries.length > 1 ? `${entries.length} entries` : "1 entry";
   const title = `“${shownFor ?? term}”: ${count} in the book`;
   return { summary: [showingFor, title].filter(Boolean).join(" "),
-    content: [h("h2", {}, title), showingFor && h("p", {}, showingFor), reviewed, entryList(entries)].filter(Boolean) };
+    content: [h("h2", {}, title), showingFor && h("p", {}, showingFor), toBeNote({ shownFor }), reviewed, entryList(entries)].filter(Boolean) };
 }
+
+// For "am", "is" and "are", which could be any of the book's entries.
+const toBeNote = ({ shownFor }) => shownFor === "to be"
+  && h("p", {}, "The book has more than one entry for “to be”. This page can't tell which one fits your sentence.");
 
 const entryList = (entries) => h("ul", { class: "cards" }, entries.map(entryCard));
 

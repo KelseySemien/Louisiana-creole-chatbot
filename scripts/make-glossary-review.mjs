@@ -38,13 +38,12 @@ doctor medicine pain hurt music dance sing party birthday christmas holiday
 
 // Questions about entries that are shown as usual. They are for a speaker to answer, not decisions.
 const ETHNIC = "This names or describes a people or a skin color. Is it respectful, and is it used today?";
-const MILD = "Is this rude or vulgar? Should the app label it “Strong language”?";
+const MILD = "Is this rude? Should the app label it “May be rude” or “Strong language”?";
 const DISABILITY = "The English is outdated wording for a disability. Is the Creole word respectful?";
 export const QUESTIONS = {
   ...Object.fromEntries(["Zindyin; zindyin", "jwif", "klær", "blan", "nwar", "laras", "Françé; françé",
     "Kriyòl/Kréyòl; kriyòl/kréyòl", "Afrikin; afrikin", "Alman; alman", "Mærikin; mærikin", "lèspañol, Lèspañol"].map((p) => [p, ETHNIC])),
-  ...Object.fromEntries(["baton-mærde", "enmærdé", "bounda", "gogo", "kaka", "pisé, pipi", "salopri", "fou pa mal",
-    "Fou tô kam", "pé tô (la)boush/(la)djœl"].map((p) => [p, MILD])),
+  ...Object.fromEntries(["kaka", "pisé, pipi"].map((p) => [p, MILD])),
   ...Object.fromEntries(["èstropyé", "kabosé"].map((p) => [p, DISABILITY])),
 };
 

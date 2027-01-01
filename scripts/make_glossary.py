@@ -32,9 +32,11 @@ HIDDEN = {"Dégo; dégo": "Resembles an English insult for Italian people."}
 HIDDEN_MEANINGS = {
     "koulœr, koulè": (["colored (of people)"], "In English, calling people “colored” is outdated and offensive."),
 }
-# Entries whose English or Creole is a swear word or sexual term.
-STRONG = {
-    "chu", "fé (li) shiyé", "kawènn", "klouk", "koké, kok", "lamærd", "Lamærd!", "Mènn tô chu!", "pa in lamærd", "shiyé, shiy",
+# Labels shown on entries. A speaker is asked about each one in the review sheet.
+LABELS = {
+    "Strong language": ["baton-mærde", "chu", "enmærdé", "fé (li) shiyé", "kawènn", "klouk", "koké, kok", "lamærd", "Lamærd!",
+                        "Mènn tô chu!", "pa in lamærd", "shiyé, shiy"],
+    "May be rude": ["bounda", "fou pa mal", "Fou tô kam", "gogo", "pé tô (la)boush/(la)djœl", "salopri"],
 }
 
 
@@ -183,8 +185,9 @@ def entry(number, kind, page, printed, part, english):
         made["review_reason"] = HIDDEN[printed]
     if printed in HIDDEN_MEANINGS:
         made["hidden_meanings"], made["review_reason"] = HIDDEN_MEANINGS[printed]
-    if printed in STRONG:
-        made["label"] = "Strong language"
+    for label, words in LABELS.items():
+        if printed in words:
+            made["label"] = label
     return made
 
 

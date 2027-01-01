@@ -59,20 +59,24 @@ export function keysFor(meaning) {
   return [...keys];
 }
 
-// The index maps each key to a list of { entry, hidden }.
+// The index maps each key to a list of { entry, hidden, verb }.
+// verb: this meaning answers a search that starts with "to", such as "to eat".
 export function buildIndex(entries) {
   const index = new Map();
-  const add = (key, entry, hidden) => {
+  const add = (key, entry, hidden, text = "") => {
+    const verb = /^to \S/i.test(text) || /^(v|vphr)$/.test(entry.part_of_speech);
     if (!index.has(key)) index.set(key, []);
-    if (!index.get(key).some((found) => found.entry === entry)) index.get(key).push({ entry, hidden });
+    const found = index.get(key).find((other) => other.entry === entry);
+    if (found) found.verb ||= verb;
+    else index.get(key).push({ entry, hidden, verb });
   };
   for (const entry of entries) {
     const held = entry.hidden_meanings ?? [];
     for (const meaning of entry.meanings) {
       const hidden = entry.hidden_pending_review === true || held.includes(meaning);
-      for (const key of keysFor(meaning)) add(key, entry, hidden);
+      for (const key of keysFor(meaning)) add(key, entry, hidden, meaning);
     }
-    if (!held.length) for (const key of keysFor(entry.english)) add(key, entry, entry.hidden_pending_review === true);
+    if (!held.length) for (const key of keysFor(entry.english)) add(key, entry, entry.hidden_pending_review === true, entry.english);
   }
   // The book calls "pa" a "negative marker", which nobody would type. These are only
   // ways to search for it. They are not in the book and are not shown as its meaning.
@@ -91,6 +95,22 @@ export function shownEnglish(entry) {
 
 // If one of these isn't found, the other words can suggest the opposite meaning.
 export const NEGATIVES = new Set(["no", "not", "do not", "does not", "never", "none", "nobody", "nothing", "nowhere", "neither", "nor", "without"]);
+
+// ---------- Other English ways to search ----------
+
+// Everyday English that means the same as English the book uses. These are only ways to
+// search. The page says "Showing results for", then shows the entry as the book prints it.
+export const SEARCH_TERMS = {
+  "thank you very much": "thanks", "thank you": "thanks", thank: "thanks",
+  hi: "hello", bye: "goodbye", kid: "child",
+  am: "to be", is: "to be", are: "to be",
+};
+
+// Grammar words that the page doesn't explain.
+const GRAMMAR_WORDS = new Set(["a", "an", "the"]);
+
+// Searches are compared in lowercase, but "I" is always a capital in English.
+export const shownTerm = (term) => term.replace(/(^| )i(?= |$)/g, "$1I");
 
 // ---------- Simple English singulars ----------
 
@@ -136,37 +156,64 @@ export function askedFor(text) {
 // Looks up one term. Returns null, or { entries, shownFor, held }.
 // held: the book has it, but it's waiting for a fluent speaker's review.
 function lookUp(term, index) {
-  const found = index.get(keyOf(term));
-  if (!found) return null;
+  let found = index.get(keyOf(term)) ?? [];
+  if (/^to \S/.test(term)) found = found.filter(({ verb }) => verb); // "to fish" isn't the animal
+  if (!found.length) return null;
   const entries = found.filter(({ hidden }) => !hidden).map(({ entry }) => entry);
+  entries.sort((a, b) => isRare(a) - isRare(b)); // otherwise they stay in the book's order
   return { entries, shownFor: null, held: entries.length === 0 };
+}
+
+// The book says so in a note, such as "I (1ps subj pronoun; rare, ...)".
+const isRare = (entry) => /\([^)]*\brare\b[^)]*\)/.test(entry.english);
+
+function lookUpOther(term, index) {
+  const other = Object.hasOwn(SEARCH_TERMS, term) ? SEARCH_TERMS[term] : null;
+  const found = other && lookUp(other, index);
+  return found ? { ...found, shownFor: other } : null;
 }
 
 function lookUpSingular(term, index) {
   for (const singular of singulars(term)) {
     const found = lookUp(singular, index);
     if (found) return { ...found, shownFor: singular };
+    const other = lookUpOther(singular, index); // "kids" -> kid -> child
+    if (other) return other;
   }
   return null;
 }
 
-// "do not" and "does not" stay together, because "do" adds no meaning there.
-const separateWords = (term) =>
-  [...new Set(term.replace(/\b(do|does) not\b/g, "$1_not").split(" "))].map((word) => word.replace("_", " "));
+const METHODS = [lookUp, lookUpOther, lookUpSingular]; // the exact word always comes first
 
-// Returns { kind, term, shownFor, entries, words, missing, held }.
-// kind: "empty", "phrase", "word", "held", "separate-words" or "none"
-// shownFor: the singular that was used, if the exact word wasn't found
+// These stay together. "Do" adds no meaning in "do not".
+const TOGETHER = ["do not", "does not", ...Object.keys(SEARCH_TERMS).filter((term) => term.includes(" "))]
+  .map((term) => term.split(" ")).sort((a, b) => b.length - a.length);
+
+// Splits text into words, keeping "do not", "thank you" and "to eat" in one piece.
+function separateWords(text, index) {
+  const words = text.split(" ");
+  const pieces = new Set();
+  while (words.length) {
+    const together = TOGETHER.find((term) => term.every((word, i) => word === words[i]));
+    const verb = words[0] === "to" && words.length > 1 && lookUp(`to ${words[1]}`, index);
+    pieces.add(words.splice(0, together?.length ?? (verb ? 2 : 1)).join(" "));
+  }
+  return [...pieces];
+}
+
+// Returns { kind, term, shownFor, entries, words, missing, held, grammar }.
+// kind: "empty", "phrase", "word", "held", "grammar", "separate-words" or "none"
+// shownFor: the other English that was used, if the exact word wasn't found
 export function search(text, index) {
-  const result = { kind: "empty", term: "", shownFor: null, entries: [], words: [], missing: [], held: [] };
+  const result = { kind: "empty", term: "", shownFor: null, entries: [], words: [], missing: [], held: [], grammar: [] };
   const whole = simplify(text);
   if (!whole) return result;
 
   const asked = askedFor(text);
   const terms = asked ? [whole, asked] : [whole];
 
-  // 1. The whole phrase, then 2. a single word. Exact words come before singulars.
-  for (const method of [lookUp, lookUpSingular]) {
+  // 1. The whole phrase, then 2. a single word. Exact words come before other ways to search.
+  for (const method of METHODS) {
     for (const term of terms) {
       const found = method(term, index);
       if (!found) continue;
@@ -175,17 +222,21 @@ export function search(text, index) {
     }
   }
 
-  // 3. One word at a time. Every word is shown, or listed as missing or held for review.
+  // 3. One word at a time. Every word is shown, or listed as missing, held for review or a grammar word.
   const term = terms.at(-1);
-  const words = [], missing = [], held = [];
-  for (const word of separateWords(term)) {
-    const found = lookUp(word, index) ?? lookUpSingular(word, index);
+  const words = [], missing = [], held = [], grammar = [];
+  for (const word of separateWords(term, index)) {
+    if (GRAMMAR_WORDS.has(word)) {
+      grammar.push(word);
+      continue;
+    }
+    const found = METHODS.reduce((done, method) => done ?? method(word, index), null);
     if (!found) missing.push(word);
     else if (found.held) held.push(word);
     else words.push({ word, shownFor: found.shownFor, entries: found.entries });
   }
-  const kind = words.length || held.length ? "separate-words" : "none";
-  return { ...result, kind, term, words, missing, held };
+  const kind = words.length || held.length ? "separate-words" : missing.length ? "none" : "grammar";
+  return { ...result, kind, term, words, missing, held, grammar };
 }
 
 // ---------- Plain names for the book's part-of-speech labels ----------
