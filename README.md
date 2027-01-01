@@ -13,6 +13,8 @@ A small web app that teaches first words and phrases in Louisiana Creole
   come back.
 - **Quizzes** of 10 questions, with multiple choice and typed answers. Scoring
   80% opens the next unit.
+- **A Translate page** that looks English words and phrases up in the book's
+  glossary and lesson word lists. See [below](#the-translate-page).
 - **Progress** saved in your browser. There are no accounts, and nothing is sent
   anywhere.
 
@@ -30,6 +32,59 @@ Then open <http://localhost:8000>. Press Ctrl+C in the terminal to stop.
 Double-clicking `index.html` won't work, because browsers block pages opened that
 way from loading the lesson file.
 
+## The Translate page
+
+It works by fixed rules, not AI, and runs in your browser. It tries, in order:
+
+1. **The whole phrase**, such as "good morning".
+2. **A single word**, such as "fish". A question like "How do you say dog?" looks
+   up the word being asked for. If a word has several translations, all are shown.
+3. **Each word separately.** The results are a list, labelled "These are separate
+   words, not a translated sentence". Words not found are listed too.
+
+A search has to match a whole meaning in the book. "Cat" finds nothing, because the
+book has the word only in "It's raining cats and dogs". Every result shows its part
+of speech, if the book gives one, and its page number.
+
+If the exact word isn't found, it tries a simple English singular, such as "dogs" to
+"dog", or one of a few everyday words with the same meaning, such as "thank you" to
+"thanks". It says "Showing results for" when it does this. The words are listed in
+`SEARCH_TERMS` in `js/translate.js`. It doesn't correct spelling.
+
+In word-by-word results:
+
+- "To eat" is one term and finds only verbs. Elsewhere, "to" is its own word.
+- "Am", "is" and "are" show every entry for "to be". The page doesn't choose one.
+- "A", "an" and "the" are marked as grammar words the page doesn't cover.
+
+Entries the book calls "rare" come last.
+
+"Not", "don't" and similar words find *pa*, which the book calls a "negative marker"
+(page 55). The page explains that *pa* makes a sentence negative, but it doesn't build
+negative sentences. If a negative word isn't found, the page warns that the remaining
+words can suggest the opposite meaning.
+
+### The word list
+
+`data/glossary.json` has 1,805 entries: all 1,611 rows of the glossary, plus the
+lesson word lists. If a lesson repeats a glossary word with the same meaning, the
+entry notes both pages. The lessons, flashcards and quizzes don't use this file.
+
+- The text was copied by `scripts/make_glossary.py`, not typed by hand.
+- Shortened spellings are written out: `bonjou(r)` becomes *bonjou* and *bonjour*.
+  If the book's brackets or slashes could be read in more than one way, only the
+  certain spellings are written out, or the entry stays as printed.
+- On January 1, 2027, 50 random entries and all 21 entries that run over two lines
+  were compared with pictures of the book's pages. There were no differences. A
+  sample of 50 can still miss errors in up to about 6% of entries.
+- That check covers copying only. No fluent speaker has reviewed the entries.
+- The app doesn't show two things until a fluent speaker reviews them: the book's word
+  for "Italian", and the meaning "colored (of people)" of the word for "color". Both
+  stay in the file, with the reason.
+- Twelve entries have a "Strong language" label, and seven have "May be rude".
+- `data/glossary-review.csv` is the sheet for the reviewer. Hidden and labeled entries
+  come first, then everyday words, then the rest.
+
 ## Where the content comes from
 
 All the Creole comes from *Ti Liv Kréyòl: A Louisiana Creole Primer* (1st edition,
@@ -46,6 +101,8 @@ Do not add content from the 2020 second edition. Its terms are non-commercial.
 - Three sentences in Unit 6 have English worked out from the book's glossary,
   because the book doesn't translate them. They are labelled in the app and left
   out of quizzes.
+- The Translate page knows only the words in one book. Some common words, such as
+  "cat" and "baby", aren't listed there as single words.
 - There is no audio.
 - The app follows one book's spelling. Other communities spell and say things
   differently.
@@ -66,8 +123,12 @@ Do not add content from the 2020 second edition. Its terms are non-commercial.
 |---|---|
 | `index.html`, `css/`, `js/` | The app. Plain HTML, CSS and JavaScript |
 | `data/lessons.json` | All the lesson content |
+| `data/glossary.json` | The word list for the Translate page |
+| `data/glossary-review.csv` | The word list as a sheet for a reviewer |
 | `data/review-list.csv` | The same content as a sheet for a reviewer |
 | `scripts/make-review-list.mjs` | Rebuilds the review sheet after a content change |
+| `scripts/make_glossary.py` | Rebuilds the word list from the book. Needs Python and `pymupdf` |
+| `scripts/make-glossary-review.mjs` | Rebuilds the word list's review sheet |
 | `tests/` | Tests for the app |
 | `legacy/` | The original course project, a Python translator with unverified translations |
 

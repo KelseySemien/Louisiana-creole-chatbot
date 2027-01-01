@@ -1,6 +1,7 @@
 // Draws the screens. The rules live in logic.js; saving lives in progress.js.
 import * as logic from "./logic.js";
 import { createProgress } from "./progress.js";
+import * as translate from "./translate.js";
 
 const main = document.getElementById("main");
 const live = document.getElementById("live");
@@ -376,6 +377,132 @@ function feedback({ item, type, direction }, { correct, reason, matched }) {
     showNote && h("p", {}, ...noteText(item.note)));
 }
 
+// ---------- Translate ----------
+
+let glossary; // loaded the first time the page is opened
+
+async function loadGlossary() {
+  const response = await fetch("data/glossary.json");
+  if (!response.ok) throw new Error(`HTTP ${response.status}`);
+  return translate.buildIndex((await response.json()).entries);
+}
+
+async function translator() {
+  const isOpen = () => location.hash === "#/translate";
+  if (!glossary) {
+    show("Translate", h("p", {}, "Loading the word list…"));
+    try {
+      glossary = await loadGlossary();
+    } catch (error) {
+      console.error(error);
+      if (isOpen()) {
+        show("The word list didn't load",
+          h("p", {}, "Check your connection and try again. The lessons still work."),
+          h("div", { class: "row" }, button("Try again", translator, true), link("#/", "All units")));
+      }
+      return;
+    }
+    if (!isOpen()) return; // they moved to another page while it loaded
+  }
+
+  const input = h("input", {
+    type: "text", id: "english", lang: "en", maxlength: translate.MAX_LENGTH, "aria-describedby": "english-hint",
+    autocomplete: "off", autocapitalize: "none", enterkeyhint: "search",
+  });
+  const results = h("div");
+  show("Translate",
+    h("p", {}, "Look up English words and short phrases in the book's word lists. This page can't translate new sentences."),
+    h("form", {
+      onsubmit: (event) => {
+        event.preventDefault();
+        const { summary, content } = answer(translate.search(input.value, glossary));
+        results.replaceChildren(...content);
+        announce(summary);
+      },
+    },
+    h("label", { for: "english" }, "English word or phrase"), input,
+    h("p", { id: "english-hint", class: "soft small" }, "For example: “fish”, “good morning” or “How do you say dog?”"),
+    h("button", { type: "submit", class: "button main" }, "Look it up")),
+    results);
+}
+
+const inQuotes = (words) => words.map((word) => `“${word}”`).join(", ");
+
+const GRAMMAR_WORD = "This page doesn't cover this grammar word.";
+const AWAITING_REVIEW = "The book's word for this is awaiting review by a fluent speaker.";
+
+// Turns a search result into a one-line summary for screen readers, and the screen content.
+function answer({ kind, entries, words, held, grammar, ...result }) {
+  const shownFor = result.shownFor;
+  const term = translate.shownTerm(result.term);
+  const missing = result.missing.map(translate.shownTerm);
+  const showingFor = shownFor && `Showing results for “${shownFor}”.`;
+  if (kind === "empty") {
+    const summary = "Type an English word or phrase first.";
+    return { summary, content: [h("p", {}, summary)] };
+  }
+  if (kind === "held") {
+    return { summary: AWAITING_REVIEW, content: [h("h2", {}, `“${shownFor ?? term}”`), h("p", {}, AWAITING_REVIEW)] };
+  }
+  if (kind === "grammar") {
+    return { summary: GRAMMAR_WORD, content: [h("h2", {}, `“${term}”`), h("p", {}, GRAMMAR_WORD)] };
+  }
+  if (kind === "none") {
+    const title = `“${term}” isn't in the book`;
+    return { summary: title, content: [h("h2", {}, title),
+      h("p", {}, "Nothing in the book's word lists matches. Check the spelling, or try another word with a similar meaning.")] };
+  }
+  const reviewed = h("p", { class: "soft small" }, "From the book. A fluent speaker hasn't reviewed these entries yet.");
+  if (kind === "separate-words") {
+    const title = "Words found one at a time";
+    const warning = "These are separate words, not a translated sentence.";
+    const negative = missing.filter((word) => translate.NEGATIVES.has(word));
+    return {
+      summary: [`${title}.`, warning, missing.length && `Not in the book: ${missing.join(", ")}.`,
+        grammar.length && `Grammar words this page doesn't cover: ${grammar.join(", ")}.`,
+        held.length && `Awaiting review: ${held.join(", ")}.`].filter(Boolean).join(" "),
+      content: [
+        h("h2", {}, title),
+        h("p", { class: "notice" }, h("strong", {}, warning)),
+        missing.length > 0 && h("p", {}, h("strong", {}, "Not in the book as single words: "), `${inQuotes(missing)}.`),
+        ...grammar.map((word) => h("p", {}, h("strong", {}, `“${word}”: `), GRAMMAR_WORD)),
+        negative.length > 0 && h("p", {}, `Without ${inQuotes(negative)}, the words below can suggest the opposite of what you typed.`),
+        reviewed,
+        ...held.flatMap((word) => [h("h3", {}, `“${word}”`), h("p", {}, AWAITING_REVIEW)]),
+        ...words.flatMap((found) => [h("h3", {}, `“${translate.shownTerm(found.word)}”`),
+          found.shownFor && h("p", {}, `Showing results for “${found.shownFor}”.`), toBeNote(found), entryList(found.entries)]),
+      ].filter(Boolean),
+    };
+  }
+  const count = entries.length > 1 ? `${entries.length} entries` : "1 entry";
+  const title = `“${shownFor ?? term}”: ${count} in the book`;
+  return { summary: [showingFor, title].filter(Boolean).join(" "),
+    content: [h("h2", {}, title), showingFor && h("p", {}, showingFor), toBeNote({ shownFor }), reviewed, entryList(entries)].filter(Boolean) };
+}
+
+// For "am", "is" and "are", which could be any of the book's entries.
+const toBeNote = ({ shownFor }) => shownFor === "to be"
+  && h("p", {}, "The book has more than one entry for “to be”. This page can't tell which one fits your sentence.");
+
+const entryList = (entries) => h("ul", { class: "cards" }, entries.map(entryCard));
+
+function entryCard(entry) {
+  const forms = [entry.creole, ...entry.variants];
+  const lessonPages = [...new Set(entry.also_in_lessons.map((place) => place.source_page))];
+  const where = entry.section === "glossary" ? `Book page ${entry.source_page}, glossary` : `Book page ${entry.source_page}, lesson word list`;
+  return h("li", { class: "card word" },
+    entry.label && h("p", {}, h("span", { class: "tag" }, entry.label)),
+    h("p", { class: "word-creole" }, ...formList(forms)),
+    entry.part_of_speech && h("p", { class: "soft" }, translate.partName(entry.part_of_speech)),
+    h("p", { class: "word-english" }, translate.shownEnglish(entry)),
+    translate.isNegativeMarker(entry) && h("p", {}, creole("pa"), " makes a sentence negative. This page can't build negative sentences for you."),
+    entry.hidden_meanings && h("p", { class: "small" }, "The book gives another meaning, which is awaiting review by a fluent speaker."),
+    entry.pair && h("p", {}, "The book lists these as a pair, with the meanings in the same order."),
+    forms.join(", ") !== entry.printed && h("p", { class: "small" }, "Printed in the book as ", creole(entry.printed), "."),
+    h("p", { class: "soft small" }, where,
+      lessonPages.length > 0 && `. Also on page${lessonPages.length > 1 ? "s" : ""} ${lessonPages.join(" and ")}`));
+}
+
 // ---------- About ----------
 
 function about() {
@@ -386,6 +513,7 @@ function about() {
     h("h2", {}, "Where the words come from"),
     h("p", {}, "All the Creole here comes from ", h("cite", {}, creole(bookName), `: ${subtitle}`), ` (${edition}) by N.A. Wendte, Oliver Mayeux and Herbert Wiltz. The authors dedicated the book to the public domain. They were not involved in making this app and have not endorsed it.`),
     h("p", {}, "The lesson explanations and topic groupings were written for this app."),
+    h("p", {}, "The Translate page looks words up in the book's glossary and lesson word lists. It runs in your browser, so what you type isn't sent anywhere."),
     h("h2", {}, "Spelling and usage vary"),
     h("p", {}, "Louisiana Creole differs from place to place and from family to family. You may hear or see other words, sounds and spellings than the ones here. This app follows the book's spelling."),
     h("h2", {}, "Awaiting review"),
@@ -401,6 +529,7 @@ function route() {
   document.querySelector("dialog")?.close();
   const [, unitNumber, page] = location.hash.match(/^#\/unit\/(\d+)(?:\/(\w+))?$/) ?? [];
   if (location.hash === "#/about") return about();
+  if (location.hash === "#/translate") return translator();
   const index = data.units.findIndex((unit) => unit.number === Number(unitNumber));
   if (index < 0) return home();
   const unit = data.units[index];
