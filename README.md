@@ -13,6 +13,8 @@ A small web app that teaches first words and phrases in Louisiana Creole
   come back.
 - **Quizzes** of 10 questions, with multiple choice and typed answers. Scoring
   80% opens the next unit.
+- **A Translate page** that looks English words and phrases up in the book's
+  glossary and lesson word lists. See [below](#the-translate-page).
 - **Progress** saved in your browser. There are no accounts, and nothing is sent
   anywhere.
 
@@ -30,6 +32,39 @@ Then open <http://localhost:8000>. Press Ctrl+C in the terminal to stop.
 Double-clicking `index.html` won't work, because browsers block pages opened that
 way from loading the lesson file.
 
+## The Translate page
+
+It works by fixed rules, not AI, and runs in your browser. It tries, in order:
+
+1. **The whole phrase**, such as "good morning".
+2. **A single word**, such as "fish". A question like "How do you say dog?" looks
+   up the word being asked for. If a word has several translations, all are shown.
+3. **Each word separately.** The results are a list, labelled "These are separate
+   words, not a translated sentence". Words not found are listed too.
+
+A search has to match a whole meaning in the book. "Cat" finds nothing, because the
+book has the word only in "It's raining cats and dogs". Words like "no" and "not"
+are never skipped. Every result shows its part of speech, if the book gives one,
+and its page number.
+
+It doesn't correct spelling, and it doesn't recognize plurals or other forms of a
+word unless the book lists them.
+
+### The word list
+
+`data/glossary.json` has 1,805 entries: all 1,611 rows of the glossary, plus the
+lesson word lists. If a lesson repeats a glossary word with the same meaning, the
+entry notes both pages. The lessons, flashcards and quizzes don't use this file.
+
+- The text was copied by `scripts/make_glossary.py`, not typed by hand.
+- Shortened spellings are written out: `bonjou(r)` becomes *bonjou* and *bonjour*.
+  If the book's brackets or slashes could be read in more than one way, only the
+  certain spellings are written out, or the entry stays as printed.
+- On January 1, 2027, 50 random entries and all 21 entries that run over two lines
+  were compared with pictures of the book's pages. There were no differences. A
+  sample of 50 can still miss errors in up to about 6% of entries.
+- That check covers copying only. No fluent speaker has reviewed the entries.
+
 ## Where the content comes from
 
 All the Creole comes from *Ti Liv Kréyòl: A Louisiana Creole Primer* (1st edition,
@@ -46,6 +81,8 @@ Do not add content from the 2020 second edition. Its terms are non-commercial.
 - Three sentences in Unit 6 have English worked out from the book's glossary,
   because the book doesn't translate them. They are labelled in the app and left
   out of quizzes.
+- The Translate page knows only the words in one book. Some common words, such as
+  "cat" and "not", aren't listed there as single words.
 - There is no audio.
 - The app follows one book's spelling. Other communities spell and say things
   differently.
@@ -66,8 +103,10 @@ Do not add content from the 2020 second edition. Its terms are non-commercial.
 |---|---|
 | `index.html`, `css/`, `js/` | The app. Plain HTML, CSS and JavaScript |
 | `data/lessons.json` | All the lesson content |
+| `data/glossary.json` | The word list for the Translate page |
 | `data/review-list.csv` | The same content as a sheet for a reviewer |
 | `scripts/make-review-list.mjs` | Rebuilds the review sheet after a content change |
+| `scripts/make_glossary.py` | Rebuilds the word list from the book. Needs Python and `pymupdf` |
 | `tests/` | Tests for the app |
 | `legacy/` | The original course project, a Python translator with unverified translations |
 
