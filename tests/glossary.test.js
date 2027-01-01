@@ -2,6 +2,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { QUESTIONS, glossaryReviewCsv } from "../scripts/make-glossary-review.mjs";
 
 const { source, entries } = JSON.parse(readFileSync(new URL("../data/glossary.json", import.meta.url)));
 const printed = (text) => entries.find((e) => e.printed === text);
@@ -54,4 +55,18 @@ test("entries that run over two lines are complete", () => {
 test("no letters are used that the book's alphabet doesn't have", () => {
   const strange = entries.flatMap((e) => [e.creole, ...e.variants]).join("").match(/[^\p{L}\d\s'’\-.,!?…_/()#]/gu);
   assert.equal(strange, null);
+});
+
+test("the glossary review sheet is up to date", () => {
+  const sheet = readFileSync(new URL("../data/glossary-review.csv", import.meta.url), "utf8");
+  assert.equal(sheet, glossaryReviewCsv({ entries }), "run: node scripts/make-glossary-review.mjs");
+});
+
+test("the review sheet has every entry once, with hidden and labeled ones first", () => {
+  const rows = glossaryReviewCsv({ entries }).trim().split("\r\n").slice(1);
+  const column = (i) => rows.map((row) => row.split(",")[i]);
+  assert.deepEqual([...column(1)].sort(), entries.map((e) => e.id).sort());
+  const groups = column(2).filter((why, i, all) => why !== all[i - 1]);
+  assert.deepEqual(groups, ["Hidden", "Labeled", "Everyday word", "In a lesson word list", "Rest of the glossary"]);
+  for (const text of Object.keys(QUESTIONS)) assert.ok(printed(text), text);
 });
