@@ -1,35 +1,68 @@
 """
-Louisiana Creole Translator
+Louisiana Creole Translator - NLTK Version
+Simple rule-based translator using NLTK for NLP preprocessing
 CSC525 - NLP Course Project
-Simple rule-based translator with NLP preprocessing
+MODIFIED for auto-py-to-exe packaging
 """
 
 import json
 import re
-import spacy
-from spacy.lang.en import English
-from spacy.matcher import PhraseMatcher
+import sys
+import os
 from pathlib import Path
 
-# Load spaCy model for NLP preprocessing
+# Try to import NLTK
 try:
-    nlp = spacy.load("en_core_web_sm")
-except OSError:
-    print("Downloading spaCy model...")
-    import subprocess
-    subprocess.run(["python", "-m", "spacy", "download", "en_core_web_sm"])
-    nlp = spacy.load("en_core_web_sm")
+    import nltk
+    from nltk.tokenize import word_tokenize
+    from nltk.stem import PorterStemmer
+    from nltk.corpus import stopwords
+    NLTK_AVAILABLE = True
+except ImportError:
+    print("⚠️ NLTK not installed. Running in basic mode.")
+    NLTK_AVAILABLE = False
+
+# Download NLTK data if available
+if NLTK_AVAILABLE:
+    try:
+        nltk.data.find('tokenizers/punkt')
+        nltk.data.find('corpora/stopwords')
+    except LookupError:
+        print("⏳ Downloading NLTK data...")
+        nltk.download('punkt')
+        nltk.download('stopwords')
+        nltk.download('punkt_tab')
+
+# ============================================================
+# CRITICAL: Resource path function for PyInstaller
+# ============================================================
+def resource_path(relative_path):
+    """
+    Get the absolute path to a resource.
+    Works for development and for PyInstaller packaged executables.
+    """
+    try:
+        base_path = sys._MEIPASS
+    except Exception:
+        # This file lives in legacy/src, so the data folder is one level up.
+        base_path = str(Path(__file__).resolve().parents[1])
+    
+    return os.path.join(base_path, relative_path)
 
 class CreoleTranslator:
     """
-    A simple rule-based translator for English to Louisiana Creole.
-    Uses spaCy for tokenization, lemmatization, and phrase matching.
+    Simple rule-based translator using NLTK for preprocessing.
+    Maps English phrases to Louisiana Creole using pattern matching.
     """
     
     def __init__(self, data_path="data/translations.json"):
         """Initialize the translator with a translation database."""
-        self.translations = self._load_translations(data_path)
+        # Use resource_path to find the data file
+        self.data_path = resource_path(data_path)
+        self.translations = self._load_translations(self.data_path)
         self._build_lookup_tables()
+        self.stemmer = PorterStemmer() if NLTK_AVAILABLE else None
+        self.stop_words = set(stopwords.words('english')) if NLTK_AVAILABLE else set()
         print(f"✅ Loaded {len(self.translations)} translation pairs")
     
     def _load_translations(self, data_path):
@@ -39,7 +72,7 @@ class CreoleTranslator:
                 return json.load(f)
         except FileNotFoundError:
             print(f"❌ Data file not found: {data_path}")
-            print("   Please ensure the file exists in the data/ folder.")
+            print("   Please ensure data/translations.json exists.")
             return []
     
     def _build_lookup_tables(self):
@@ -71,23 +104,33 @@ class CreoleTranslator:
             if len(words) == 1:
                 self.word_match[english] = creole
     
+    def _tokenize(self, text):
+        """Tokenize text using NLTK or fallback to simple split."""
+        if NLTK_AVAILABLE:
+            try:
+                return word_tokenize(text.lower())
+            except:
+                return text.lower().split()
+        return text.lower().split()
+    
+    def _remove_stopwords(self, tokens):
+        """Remove stopwords if NLTK is available."""
+        if NLTK_AVAILABLE and self.stop_words:
+            return [t for t in tokens if t not in self.stop_words]
+        return tokens
+    
+    def _stem(self, tokens):
+        """Stem tokens if NLTK is available."""
+        if self.stemmer:
+            return [self.stemmer.stem(t) for t in tokens]
+        return tokens
+    
     def _preprocess(self, text):
-        """Preprocess input text using spaCy."""
-        # Process with spaCy
-        doc = nlp(text)
-        
-        # Extract lemmas, entities, and noun phrases
-        lemmas = [token.lemma_.lower() for token in doc if not token.is_stop and token.is_alpha]
-        entities = [(ent.text.lower(), ent.label_) for ent in doc.ents]
-        noun_phrases = [chunk.text.lower() for chunk in doc.noun_chunks]
-        
-        return {
-            "original": text,
-            "lemmas": lemmas,
-            "entities": entities,
-            "noun_phrases": noun_phrases,
-            "tokens": [token.text.lower() for token in doc if token.is_alpha]
-        }
+        """Full preprocessing pipeline."""
+        tokens = self._tokenize(text)
+        tokens = self._remove_stopwords(tokens)
+        tokens = self._stem(tokens)
+        return tokens
     
     def translate(self, text):
         """
@@ -97,8 +140,6 @@ class CreoleTranslator:
         if not text or not text.strip():
             return "No input provided", 0.0
         
-        # Preprocess the input
-        processed = self._preprocess(text)
         text_lower = text.lower().strip()
         
         # Strategy 1: Exact match (highest confidence)
@@ -110,29 +151,21 @@ class CreoleTranslator:
             if phrase in text_lower or text_lower in phrase:
                 return creole, 0.85
         
-        # Strategy 3: Noun phrase matching (medium confidence)
-        for np in processed["noun_phrases"]:
-            if np in self.exact_match:
-                return self.exact_match[np], 0.75
+        # Strategy 3: Word-by-word translation
+        tokens = self._tokenize(text_lower)
+        tokens = self._remove_stopwords(tokens)
         
-        # Strategy 4: Word-by-word matching (low confidence)
         translations = []
         matched_words = []
-        for word in processed["tokens"]:
-            if word in self.word_match:
-                translations.append(self.word_match[word])
-                matched_words.append(word)
+        for token in tokens:
+            if token in self.word_match:
+                translations.append(self.word_match[token])
+                matched_words.append(token)
         
         if translations:
-            # Join translations with spaces
             result = " ".join(translations)
-            confidence = min(0.6, 0.3 + (len(matched_words) / len(processed["tokens"])) * 0.3)
+            confidence = min(0.6, 0.3 + (len(matched_words) / max(1, len(tokens))) * 0.3)
             return result, confidence
-        
-        # Strategy 5: Entity matching (if any entities found)
-        for entity, label in processed["entities"]:
-            if entity in self.exact_match:
-                return self.exact_match[entity], 0.7
         
         # No match found
         return "Mo pa konprann (I don't understand)", 0.0
@@ -145,10 +178,15 @@ class CreoleTranslator:
         print("Enter English sentences to translate.")
         print("Type 'quit' or 'exit' to stop.")
         print("Type 'help' to see supported phrases.")
+        print("Type 'stats' to see translation statistics.")
         print("="*60 + "\n")
         
         while True:
-            user_input = input("English: ").strip()
+            try:
+                user_input = input("English: ").strip()
+            except KeyboardInterrupt:
+                print("\n\nGoodbye!")
+                break
             
             if user_input.lower() in ['quit', 'exit']:
                 print("\nAu revoir! (Goodbye!)")
@@ -156,6 +194,10 @@ class CreoleTranslator:
             
             if user_input.lower() == 'help':
                 self._show_help()
+                continue
+            
+            if user_input.lower() == 'stats':
+                self._show_stats()
                 continue
             
             translation, confidence = self.translate(user_input)
@@ -179,23 +221,31 @@ class CreoleTranslator:
             print(f"  {eng} → {cre}")
         print(f"\nTotal: {len(self.exact_match)} phrases loaded.")
         print("-"*40 + "\n")
-
-# ============================================================
-# Main execution
-# ============================================================
-if __name__ == "__main__":
-    import sys
     
-    # Check if data file exists
-    data_path = "data/translations.json"
-    if not Path(data_path).exists():
+    def _show_stats(self):
+        """Show translation statistics."""
+        print("\n" + "-"*40)
+        print("Translation Statistics:")
+        print("-"*40)
+        print(f"  Total phrases: {len(self.exact_match)}")
+        print(f"  Single words: {len(self.word_match)}")
+        print(f"  Multi-word phrases: {len(self.phrase_match)}")
+        print(f"  NLTK available: {NLTK_AVAILABLE}")
+        print("-"*40 + "\n")
+
+def main():
+    """Main entry point."""
+    # Check if data file exists using resource_path
+    data_path = resource_path("data/translations.json")
+    if not os.path.exists(data_path):
         print(f"❌ Data file not found: {data_path}")
-        print("   Creating data directory and sample file...")
-        import os
-        os.makedirs("data", exist_ok=True)
-        print("   Please run python build_translations.py first")
-        sys.exit(1)
+        print("   Please ensure data/translations.json exists.")
+        input("Press Enter to exit...")
+        return
     
     # Create translator and start interactive session
     translator = CreoleTranslator(data_path)
     translator.translate_interactive()
+
+if __name__ == "__main__":
+    main()

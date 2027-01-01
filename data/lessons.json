@@ -1,0 +1,1912 @@
+{
+  "source": {
+    "title": "Ti Liv Kréyòl: A Louisiana Creole Primer",
+    "edition": "1st edition, 2017",
+    "authors": [
+      "N.A. Wendte",
+      "Oliver Mayeux",
+      "Herbert Wiltz"
+    ],
+    "rights": "This work is dedicated to the public domain.",
+    "file": "sources/ti-liv-kreyol-1st-ed.pdf",
+    "page_numbering": "source_page is the page number printed in the book; the PDF page is source_page + 4.",
+    "field_guide": "note is shown to learners; *asterisks* mark Creole words inside it. source_note is for reviewers. english_also lists other meanings the book prints, accepted in quizzes. forms_differ marks forms that are not exact equals. related items are never wrong choices for each other."
+  },
+  "units": [
+    {
+      "id": "unit-1",
+      "number": 1,
+      "title": "Sounds and numbers",
+      "source_lessons": [
+        1
+      ],
+      "sound_guide": {
+        "title": "Sound guide",
+        "intro": "How the letters sound, using the example words and comparisons printed in the book. This is for looking things up. It is not in the quiz.",
+        "entries": [
+          {
+            "id": "s-01",
+            "kind": "vowel",
+            "letter": "A",
+            "creole": "lak",
+            "english": "lake",
+            "sound": "as in English “father”",
+            "translation_source": "book",
+            "source_page": 1,
+            "audio": null,
+            "speaker_reviewed": false
+          },
+          {
+            "id": "s-02",
+            "kind": "vowel",
+            "letter": "Æ",
+            "creole": "frær",
+            "english": "brother",
+            "sound": "as in English “apple”",
+            "translation_source": "book",
+            "source_page": 1,
+            "audio": null,
+            "speaker_reviewed": false
+          },
+          {
+            "id": "s-03",
+            "kind": "vowel",
+            "letter": "E",
+            "creole": "de",
+            "english": "two",
+            "sound": "as in French “deux”; close to English “uh”",
+            "translation_source": "book",
+            "source_page": 1,
+            "audio": null,
+            "speaker_reviewed": false
+          },
+          {
+            "id": "s-04",
+            "kind": "vowel",
+            "letter": "É",
+            "creole": "lété",
+            "english": "summer",
+            "sound": "as in English “pay,” but no < y > sound",
+            "translation_source": "book",
+            "source_page": 1,
+            "audio": null,
+            "speaker_reviewed": false
+          },
+          {
+            "id": "s-05",
+            "kind": "vowel",
+            "letter": "È",
+            "creole": "fèt",
+            "english": "party",
+            "sound": "as in English “let”",
+            "translation_source": "book",
+            "source_page": 1,
+            "audio": null,
+            "speaker_reviewed": false
+          },
+          {
+            "id": "s-06",
+            "kind": "vowel",
+            "letter": "I",
+            "creole": "gri",
+            "english": "gray",
+            "sound": "as in English “fee”",
+            "translation_source": "book",
+            "source_page": 1,
+            "audio": null,
+            "speaker_reviewed": false
+          },
+          {
+            "id": "s-07",
+            "kind": "vowel",
+            "letter": "O",
+            "creole": "gro",
+            "english": "large",
+            "sound": "as in English “toe”",
+            "translation_source": "book",
+            "source_page": 1,
+            "audio": null,
+            "speaker_reviewed": false
+          },
+          {
+            "id": "s-08",
+            "kind": "vowel",
+            "letter": "Ò",
+            "creole": "lòt",
+            "english": "another",
+            "sound": "as in English “bought”",
+            "translation_source": "book",
+            "source_page": 1,
+            "audio": null,
+            "speaker_reviewed": false
+          },
+          {
+            "id": "s-09",
+            "kind": "vowel",
+            "letter": "Œ",
+            "creole": "sœr",
+            "english": "sister",
+            "sound": "as in French “sœur”; no English equivalent",
+            "translation_source": "book",
+            "source_page": 1,
+            "audio": null,
+            "speaker_reviewed": false
+          },
+          {
+            "id": "s-10",
+            "kind": "vowel",
+            "letter": "OU",
+            "creole": "toujou",
+            "english": "always",
+            "sound": "as in English “fool”",
+            "translation_source": "book",
+            "source_page": 1,
+            "audio": null,
+            "speaker_reviewed": false
+          },
+          {
+            "id": "s-11",
+            "kind": "vowel",
+            "letter": "U",
+            "creole": "sûr",
+            "english": "sure",
+            "sound": "as in French “sûr” or English “fee”",
+            "translation_source": "book",
+            "source_page": 1,
+            "audio": null,
+            "speaker_reviewed": false
+          },
+          {
+            "id": "s-12",
+            "kind": "consonant",
+            "letter": "B",
+            "creole": "boug",
+            "english": "man, guy",
+            "sound": "same as English",
+            "translation_source": "book",
+            "source_page": 1,
+            "audio": null,
+            "speaker_reviewed": false
+          },
+          {
+            "id": "s-13",
+            "kind": "consonant",
+            "letter": "Ç",
+            "creole": "ça",
+            "english": "that",
+            "sound": "same as < s >",
+            "translation_source": "book",
+            "source_page": 1,
+            "audio": null,
+            "speaker_reviewed": false
+          },
+          {
+            "id": "s-14",
+            "kind": "consonant",
+            "letter": "CH",
+            "creole": "lamòché",
+            "english": "half",
+            "sound": "as in English “church”",
+            "translation_source": "book",
+            "source_page": 1,
+            "audio": null,
+            "speaker_reviewed": false
+          },
+          {
+            "id": "s-15",
+            "kind": "consonant",
+            "letter": "D",
+            "creole": "dolo",
+            "english": "water",
+            "sound": "same as English",
+            "translation_source": "book",
+            "source_page": 1,
+            "audio": null,
+            "speaker_reviewed": false
+          },
+          {
+            "id": "s-16",
+            "kind": "consonant",
+            "letter": "DJ",
+            "creole": "djòb",
+            "english": "job",
+            "sound": "as in English “job”",
+            "translation_source": "book",
+            "source_page": 1,
+            "audio": null,
+            "speaker_reviewed": false
+          },
+          {
+            "id": "s-17",
+            "kind": "consonant",
+            "letter": "F",
+            "creole": "fenm",
+            "english": "woman, wife",
+            "sound": "same as English",
+            "translation_source": "book",
+            "source_page": 1,
+            "audio": null,
+            "speaker_reviewed": false
+          },
+          {
+            "id": "s-18",
+            "kind": "consonant",
+            "letter": "G",
+            "creole": "gin",
+            "english": "to have",
+            "sound": "as in English “game”",
+            "translation_source": "book",
+            "source_page": 1,
+            "audio": null,
+            "speaker_reviewed": false
+          },
+          {
+            "id": "s-19",
+            "kind": "consonant",
+            "letter": "H",
+            "creole": "enho",
+            "english": "on, above",
+            "sound": "as in English “hot”",
+            "translation_source": "book",
+            "source_page": 1,
+            "audio": null,
+            "speaker_reviewed": false
+          },
+          {
+            "id": "s-20",
+            "kind": "consonant",
+            "letter": "J",
+            "creole": "jòrdi",
+            "english": "today",
+            "sound": "like < s > in English “treasure”",
+            "translation_source": "book",
+            "source_page": 1,
+            "audio": null,
+            "speaker_reviewed": false
+          },
+          {
+            "id": "s-21",
+            "kind": "consonant",
+            "letter": "K",
+            "creole": "korish",
+            "english": "rooster",
+            "sound": "same as English",
+            "translation_source": "book",
+            "source_page": 1,
+            "audio": null,
+            "speaker_reviewed": false
+          },
+          {
+            "id": "s-22",
+            "kind": "consonant",
+            "letter": "L",
+            "creole": "las",
+            "english": "tired",
+            "sound": "same as English",
+            "translation_source": "book",
+            "source_page": 1,
+            "audio": null,
+            "speaker_reviewed": false
+          },
+          {
+            "id": "s-23",
+            "kind": "consonant",
+            "letter": "M",
+            "creole": "makak",
+            "english": "monkey",
+            "sound": "same as English",
+            "translation_source": "book",
+            "source_page": 1,
+            "audio": null,
+            "speaker_reviewed": false
+          },
+          {
+            "id": "s-24",
+            "kind": "consonant",
+            "letter": "N",
+            "creole": "nwar",
+            "english": "black",
+            "sound": "same as English",
+            "translation_source": "book",
+            "source_page": 1,
+            "audio": null,
+            "speaker_reviewed": false
+          },
+          {
+            "id": "s-25",
+            "kind": "consonant",
+            "letter": "Ñ",
+            "creole": "béñé",
+            "english": "beignet",
+            "sound": "like < ny > in English “canyon”",
+            "translation_source": "book",
+            "source_page": 1,
+            "audio": null,
+            "speaker_reviewed": false
+          },
+          {
+            "id": "s-26",
+            "kind": "consonant",
+            "letter": "P",
+            "creole": "pær",
+            "english": "father",
+            "sound": "same as English",
+            "translation_source": "book",
+            "source_page": 1,
+            "audio": null,
+            "speaker_reviewed": false
+          },
+          {
+            "id": "s-27",
+            "kind": "consonant",
+            "letter": "R",
+            "creole": "rish",
+            "english": "rich",
+            "sound": "flipped as in Spanish “pero”",
+            "translation_source": "book",
+            "source_page": 1,
+            "audio": null,
+            "speaker_reviewed": false
+          },
+          {
+            "id": "s-28",
+            "kind": "consonant",
+            "letter": "S",
+            "creole": "swaté",
+            "english": "to wish",
+            "sound": "same as English",
+            "translation_source": "book",
+            "source_page": 1,
+            "audio": null,
+            "speaker_reviewed": false
+          },
+          {
+            "id": "s-29",
+            "kind": "consonant",
+            "letter": "SH",
+            "creole": "shar",
+            "english": "car",
+            "sound": "as in English “sheep”",
+            "translation_source": "book",
+            "source_page": 1,
+            "audio": null,
+            "speaker_reviewed": false
+          },
+          {
+            "id": "s-30",
+            "kind": "consonant",
+            "letter": "T",
+            "creole": "ta",
+            "english": "a heap, a lot",
+            "sound": "same as English",
+            "translation_source": "book",
+            "source_page": 2,
+            "audio": null,
+            "speaker_reviewed": false
+          },
+          {
+            "id": "s-31",
+            "kind": "consonant",
+            "letter": "V",
+            "creole": "vré",
+            "english": "true",
+            "sound": "same as English",
+            "translation_source": "book",
+            "source_page": 2,
+            "audio": null,
+            "speaker_reviewed": false
+          },
+          {
+            "id": "s-32",
+            "kind": "consonant",
+            "letter": "W",
+            "creole": "wa",
+            "english": "to see",
+            "sound": "same as English",
+            "translation_source": "book",
+            "source_page": 2,
+            "audio": null,
+            "speaker_reviewed": false
+          },
+          {
+            "id": "s-33",
+            "kind": "consonant",
+            "letter": "Y",
+            "creole": "pyas",
+            "english": "dollar",
+            "sound": "same as English",
+            "translation_source": "book",
+            "source_page": 2,
+            "audio": null,
+            "speaker_reviewed": false
+          },
+          {
+            "id": "s-34",
+            "kind": "consonant",
+            "letter": "Z",
+            "creole": "zærb",
+            "english": "grass",
+            "sound": "same as English",
+            "translation_source": "book",
+            "source_page": 2,
+            "audio": null,
+            "speaker_reviewed": false
+          }
+        ]
+      },
+      "groups": [
+        {
+          "id": "u1-g1",
+          "title": "First words",
+          "intro": "Five words that use letters from the sound guide."
+        },
+        {
+          "id": "u1-g2",
+          "title": "Numbers",
+          "intro": "Counting from one to ten."
+        }
+      ],
+      "items": [
+        {
+          "id": "u1-01",
+          "group": "u1-g1",
+          "creole": "lété",
+          "english": "summer",
+          "variants": [],
+          "translation_source": "book",
+          "note": "É sounds like the vowel in English “pay”, but without the y sound at the end.",
+          "source_note": "",
+          "source_page": 1,
+          "audio": null,
+          "speaker_reviewed": false
+        },
+        {
+          "id": "u1-02",
+          "group": "u1-g1",
+          "creole": "toujou",
+          "english": "always",
+          "variants": [],
+          "translation_source": "book",
+          "note": "OU sounds like the vowel in English “fool”.",
+          "source_note": "",
+          "source_page": 1,
+          "audio": null,
+          "speaker_reviewed": false
+        },
+        {
+          "id": "u1-03",
+          "group": "u1-g1",
+          "creole": "jòrdi",
+          "english": "today",
+          "variants": [],
+          "translation_source": "book",
+          "note": "J sounds like the s in English “treasure”. Ò is as in English “bought”.",
+          "source_note": "",
+          "source_page": 1,
+          "audio": null,
+          "speaker_reviewed": false
+        },
+        {
+          "id": "u1-04",
+          "group": "u1-g1",
+          "creole": "shar",
+          "english": "car",
+          "variants": [],
+          "translation_source": "book",
+          "note": "SH is as in English “sheep”. A is as in English “father”.",
+          "source_note": "",
+          "source_page": 1,
+          "audio": null,
+          "speaker_reviewed": false
+        },
+        {
+          "id": "u1-05",
+          "group": "u1-g1",
+          "creole": "béñé",
+          "english": "beignet",
+          "variants": [],
+          "translation_source": "book",
+          "note": "Ñ sounds like the ny in English “canyon”.",
+          "source_note": "",
+          "source_page": 1,
+          "audio": null,
+          "speaker_reviewed": false
+        },
+        {
+          "id": "u1-06",
+          "group": "u1-g2",
+          "creole": "ènn",
+          "english": "one",
+          "variants": [
+            "in",
+            "œn"
+          ],
+          "translation_source": "book",
+          "note": "All three forms can also mean “a” or “an”.",
+          "source_note": "Lesson 1 prints only the numeral. The English word is in the glossary, p. 37.",
+          "source_page": 3,
+          "audio": null,
+          "speaker_reviewed": false,
+          "english_also": [
+            "1",
+            "a",
+            "an"
+          ],
+          "forms_differ": true
+        },
+        {
+          "id": "u1-07",
+          "group": "u1-g2",
+          "creole": "de",
+          "english": "two",
+          "variants": [
+            "dé"
+          ],
+          "translation_source": "book",
+          "note": "E is close to the sound in English “uh”.",
+          "source_note": "Lesson 1 prints only the numeral. The English word is on p. 1.",
+          "source_page": 3,
+          "audio": null,
+          "speaker_reviewed": false,
+          "english_also": [
+            "2"
+          ]
+        },
+        {
+          "id": "u1-08",
+          "group": "u1-g2",
+          "creole": "trwa",
+          "english": "three",
+          "variants": [],
+          "translation_source": "book",
+          "note": "",
+          "source_note": "Lesson 1 prints only the numeral. The English word is in the glossary, p. 67.",
+          "source_page": 3,
+          "audio": null,
+          "speaker_reviewed": false,
+          "english_also": [
+            "3"
+          ]
+        },
+        {
+          "id": "u1-09",
+          "group": "u1-g2",
+          "creole": "kat",
+          "english": "four",
+          "variants": [
+            "katr"
+          ],
+          "translation_source": "book",
+          "note": "",
+          "source_note": "Lesson 1 prints only the numeral. The English word is in the glossary, p. 40. The glossary prints kat(r).",
+          "source_page": 3,
+          "audio": null,
+          "speaker_reviewed": false,
+          "english_also": [
+            "4"
+          ]
+        },
+        {
+          "id": "u1-10",
+          "group": "u1-g2",
+          "creole": "sink",
+          "english": "five",
+          "variants": [],
+          "translation_source": "book",
+          "note": "",
+          "source_note": "Lesson 1 prints only the numeral. The English word is in the glossary, p. 63.",
+          "source_page": 3,
+          "audio": null,
+          "speaker_reviewed": false,
+          "english_also": [
+            "5"
+          ]
+        },
+        {
+          "id": "u1-11",
+          "group": "u1-g2",
+          "creole": "sis",
+          "english": "six",
+          "variants": [
+            "si"
+          ],
+          "translation_source": "book",
+          "note": "",
+          "source_note": "Lesson 1 prints only the numeral. The English word is in the glossary, p. 63. The glossary prints si(s).",
+          "source_page": 3,
+          "audio": null,
+          "speaker_reviewed": false,
+          "english_also": [
+            "6"
+          ]
+        },
+        {
+          "id": "u1-12",
+          "group": "u1-g2",
+          "creole": "sèt",
+          "english": "seven",
+          "variants": [],
+          "translation_source": "book",
+          "note": "È is as in English “let”.",
+          "source_note": "Lesson 1 prints only the numeral. The English word is in the glossary, p. 61.",
+          "source_page": 3,
+          "audio": null,
+          "speaker_reviewed": false,
+          "english_also": [
+            "7"
+          ]
+        },
+        {
+          "id": "u1-13",
+          "group": "u1-g2",
+          "creole": "yuit",
+          "english": "eight",
+          "variants": [
+            "wit"
+          ],
+          "translation_source": "book",
+          "note": "",
+          "source_note": "Lesson 1 prints only the numeral. The English word is in the glossary, p. 69.",
+          "source_page": 3,
+          "audio": null,
+          "speaker_reviewed": false,
+          "english_also": [
+            "8"
+          ]
+        },
+        {
+          "id": "u1-14",
+          "group": "u1-g2",
+          "creole": "nèf",
+          "english": "nine",
+          "variants": [
+            "nœf"
+          ],
+          "translation_source": "book",
+          "note": "",
+          "source_note": "Lesson 1 prints only the numeral. The English word is in the glossary, p. 53.",
+          "source_page": 3,
+          "audio": null,
+          "speaker_reviewed": false,
+          "english_also": [
+            "9"
+          ]
+        },
+        {
+          "id": "u1-15",
+          "group": "u1-g2",
+          "creole": "dis",
+          "english": "ten",
+          "variants": [
+            "diz"
+          ],
+          "translation_source": "book",
+          "note": "",
+          "source_note": "Lesson 1 prints only the numeral. The English word is in the glossary, p. 29. The glossary prints di(s/z).",
+          "source_page": 3,
+          "audio": null,
+          "speaker_reviewed": false,
+          "english_also": [
+            "10"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unit-2",
+      "number": 2,
+      "title": "Greetings and introductions",
+      "source_lessons": [
+        2
+      ],
+      "groups": [
+        {
+          "id": "u2-g1",
+          "title": "Hello, thanks and goodbye",
+          "intro": "Short words you can use right away."
+        },
+        {
+          "id": "u2-g2",
+          "title": "How are you?",
+          "intro": "One question, and three ways to answer it."
+        },
+        {
+          "id": "u2-g3",
+          "title": "Names",
+          "intro": "Asking someone's name and giving yours. Three dots (…) mean you finish the phrase yourself, here with a name."
+        }
+      ],
+      "items": [
+        {
+          "id": "u2-01",
+          "group": "u2-g1",
+          "creole": "Bonjou",
+          "english": "Hello",
+          "variants": [
+            "Bonjour"
+          ],
+          "translation_source": "book",
+          "note": "It can also mean “good morning”.",
+          "source_note": "The glossary (p. 25) prints bonjou(r): hello, good morning.",
+          "source_page": 4,
+          "audio": null,
+          "speaker_reviewed": false,
+          "english_also": [
+            "good morning"
+          ]
+        },
+        {
+          "id": "u2-02",
+          "group": "u2-g1",
+          "creole": "Bonswa",
+          "english": "Good evening",
+          "variants": [
+            "Bonswar"
+          ],
+          "translation_source": "book",
+          "note": "It can also mean “good night”.",
+          "source_note": "The glossary (p. 25) prints bonswa(r): good evening, good night.",
+          "source_page": 4,
+          "audio": null,
+          "speaker_reviewed": false,
+          "english_also": [
+            "good night"
+          ]
+        },
+        {
+          "id": "u2-07",
+          "group": "u2-g1",
+          "creole": "Mærsi",
+          "english": "Thanks",
+          "variants": [],
+          "translation_source": "book",
+          "note": "Æ is as in English “apple”.",
+          "source_note": "",
+          "source_page": 4,
+          "audio": null,
+          "speaker_reviewed": false
+        },
+        {
+          "id": "u2-12",
+          "group": "u2-g1",
+          "creole": "Wi",
+          "english": "Yes",
+          "variants": [
+            "Wé"
+          ],
+          "translation_source": "book",
+          "note": "*Wi* is “yes” and *wé* is “yeah”.",
+          "source_note": "The book prints Wi/wé: Yes/yeah.",
+          "source_page": 4,
+          "audio": null,
+          "speaker_reviewed": false,
+          "english_also": [
+            "yeah"
+          ],
+          "forms_differ": true
+        },
+        {
+          "id": "u2-13",
+          "group": "u2-g1",
+          "creole": "Non",
+          "english": "No",
+          "variants": [],
+          "translation_source": "book",
+          "note": "",
+          "source_note": "The book prints Non (pa enkòr): No (not yet).",
+          "source_page": 4,
+          "audio": null,
+          "speaker_reviewed": false
+        },
+        {
+          "id": "u2-14",
+          "group": "u2-g1",
+          "creole": "Orévwar",
+          "english": "Goodbye",
+          "variants": [],
+          "translation_source": "book",
+          "note": "",
+          "source_note": "",
+          "source_page": 4,
+          "audio": null,
+          "speaker_reviewed": false
+        },
+        {
+          "id": "u2-03",
+          "group": "u2-g2",
+          "creole": "Komen to yê?",
+          "english": "How are you?",
+          "variants": [],
+          "translation_source": "book",
+          "note": "",
+          "source_note": "",
+          "source_page": 4,
+          "audio": null,
+          "speaker_reviewed": false
+        },
+        {
+          "id": "u2-04",
+          "group": "u2-g2",
+          "creole": "Mo byin",
+          "english": "I’m well",
+          "variants": [],
+          "translation_source": "book",
+          "note": "",
+          "source_note": "",
+          "source_page": 4,
+          "audio": null,
+          "speaker_reviewed": false
+        },
+        {
+          "id": "u2-05",
+          "group": "u2-g2",
+          "creole": "Mo pa byin",
+          "english": "I’m not well",
+          "variants": [],
+          "translation_source": "book",
+          "note": "Compare *Mo byin*. The word *pa* means “not”.",
+          "source_note": "",
+          "source_page": 4,
+          "audio": null,
+          "speaker_reviewed": false
+        },
+        {
+          "id": "u2-06",
+          "group": "u2-g2",
+          "creole": "Mo pokapo",
+          "english": "I’m so-so, getting by",
+          "variants": [
+            "Mo pokapok"
+          ],
+          "translation_source": "book",
+          "note": "You can say it with or without the final k.",
+          "source_note": "The book prints Mo pokapo(k).",
+          "source_page": 4,
+          "audio": null,
+          "speaker_reviewed": false
+        },
+        {
+          "id": "u2-08",
+          "group": "u2-g3",
+          "creole": "Ki-çé tô nom?",
+          "english": "What is your name?",
+          "variants": [],
+          "translation_source": "book",
+          "note": "",
+          "source_note": "",
+          "source_page": 4,
+          "audio": null,
+          "speaker_reviewed": false
+        },
+        {
+          "id": "u2-09",
+          "group": "u2-g3",
+          "creole": "Mô nom çé…",
+          "english": "My name is…",
+          "variants": [],
+          "translation_source": "book",
+          "note": "Add your name at the end.",
+          "source_note": "",
+          "source_page": 4,
+          "audio": null,
+          "speaker_reviewed": false
+        },
+        {
+          "id": "u2-10",
+          "group": "u2-g3",
+          "creole": "Yé pèl mò…",
+          "english": "They call me…",
+          "variants": [],
+          "translation_source": "book",
+          "note": "Add your name at the end.",
+          "source_note": "",
+          "source_page": 4,
+          "audio": null,
+          "speaker_reviewed": false
+        },
+        {
+          "id": "u2-11",
+          "group": "u2-g3",
+          "creole": "Mo konten fé lakònésans avèk twa",
+          "english": "I’m happy to meet you",
+          "variants": [
+            "Mo konten fé lakònésans èk twa"
+          ],
+          "translation_source": "book",
+          "note": "The second form means the same thing.",
+          "source_note": "The second form is in the glossary (p. 52), given as \"nice to meet you\".",
+          "source_page": 4,
+          "audio": null,
+          "speaker_reviewed": false,
+          "english_also": [
+            "nice to meet you"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unit-3",
+      "number": 3,
+      "title": "Where you're from and what you do",
+      "source_lessons": [
+        3
+      ],
+      "groups": [
+        {
+          "id": "u3-g1",
+          "title": "Where you're from",
+          "intro": "Two questions, each followed by a way to answer. Three dots (…) mean you finish the phrase yourself, here with a place."
+        },
+        {
+          "id": "u3-g2",
+          "title": "Places",
+          "intro": "Words for where things are."
+        },
+        {
+          "id": "u3-g3",
+          "title": "Work",
+          "intro": "Asking about work, and four answers."
+        }
+      ],
+      "items": [
+        {
+          "id": "u3-01",
+          "group": "u3-g1",
+          "creole": "Aou to sòr?",
+          "english": "Where do you come from?",
+          "variants": [
+            "Éou to sòr?"
+          ],
+          "translation_source": "book",
+          "note": "",
+          "source_note": "",
+          "source_page": 5,
+          "audio": null,
+          "speaker_reviewed": false
+        },
+        {
+          "id": "u3-02",
+          "group": "u3-g1",
+          "creole": "Mo sòr…",
+          "english": "I come from…",
+          "variants": [],
+          "translation_source": "book",
+          "note": "Add a place at the end.",
+          "source_note": "",
+          "source_page": 5,
+          "audio": null,
+          "speaker_reviewed": false
+        },
+        {
+          "id": "u3-03",
+          "group": "u3-g1",
+          "creole": "Éou to rès astœr?",
+          "english": "Where do you live now?",
+          "variants": [],
+          "translation_source": "book",
+          "note": "",
+          "source_note": "",
+          "source_page": 5,
+          "audio": null,
+          "speaker_reviewed": false
+        },
+        {
+          "id": "u3-04",
+          "group": "u3-g1",
+          "creole": "Mo rès…",
+          "english": "I live…",
+          "variants": [],
+          "translation_source": "book",
+          "note": "Add a place at the end.",
+          "source_note": "",
+          "source_page": 5,
+          "audio": null,
+          "speaker_reviewed": false
+        },
+        {
+          "id": "u3-05",
+          "group": "u3-g2",
+          "creole": "Lavil",
+          "english": "The city",
+          "variants": [],
+          "translation_source": "book",
+          "note": "*Lavil* is also a name for New Orleans.",
+          "source_note": "New Orleans is in the glossary, p. 47.",
+          "source_page": 5,
+          "audio": null,
+          "speaker_reviewed": false,
+          "english_also": [
+            "New Orleans"
+          ]
+        },
+        {
+          "id": "u3-06",
+          "group": "u3-g2",
+          "creole": "Dan lakanmpony",
+          "english": "In the country",
+          "variants": [],
+          "translation_source": "book",
+          "note": "",
+          "source_note": "",
+          "source_page": 5,
+          "audio": null,
+          "speaker_reviewed": false
+        },
+        {
+          "id": "u3-07",
+          "group": "u3-g2",
+          "creole": "Obòr isit",
+          "english": "Around here",
+          "variants": [
+            "Bòr isit"
+          ],
+          "translation_source": "book",
+          "note": "You can say it with or without the first o.",
+          "source_note": "The glossary (p. 22) prints (o)bòr isit.",
+          "source_page": 5,
+          "audio": null,
+          "speaker_reviewed": false
+        },
+        {
+          "id": "u3-08",
+          "group": "u3-g3",
+          "creole": "Ça to fé pou louvraj?",
+          "english": "What do you do for work?",
+          "variants": [],
+          "translation_source": "book",
+          "note": "",
+          "source_note": "The dialogue on the same page uses Kwa to fé pou louvraj?",
+          "source_page": 5,
+          "audio": null,
+          "speaker_reviewed": false
+        },
+        {
+          "id": "u3-09",
+          "group": "u3-g3",
+          "creole": "Éou to travay?",
+          "english": "Where do you work?",
+          "variants": [],
+          "translation_source": "book",
+          "note": "",
+          "source_note": "",
+          "source_page": 5,
+          "audio": null,
+          "speaker_reviewed": false
+        },
+        {
+          "id": "u3-10",
+          "group": "u3-g3",
+          "creole": "Mo çé étidyan",
+          "english": "I’m a student",
+          "variants": [],
+          "translation_source": "book",
+          "note": "",
+          "source_note": "",
+          "source_page": 5,
+          "audio": null,
+          "speaker_reviewed": false
+        },
+        {
+          "id": "u3-11",
+          "group": "u3-g3",
+          "creole": "Mo fé rékòlt",
+          "english": "I’m a farmer",
+          "variants": [],
+          "translation_source": "book",
+          "note": "",
+          "source_note": "The glossary (p. 33) gives fé rékòlt as \"to farm\".",
+          "source_page": 5,
+          "audio": null,
+          "speaker_reviewed": false
+        },
+        {
+          "id": "u3-12",
+          "group": "u3-g3",
+          "creole": "Mo çé péshœr",
+          "english": "I’m a fisher",
+          "variants": [],
+          "translation_source": "book",
+          "note": "",
+          "source_note": "",
+          "source_page": 5,
+          "audio": null,
+          "speaker_reviewed": false
+        },
+        {
+          "id": "u3-13",
+          "group": "u3-g3",
+          "creole": "Mo travay dan klo lwil",
+          "english": "I work in the oilfields",
+          "variants": [],
+          "translation_source": "book",
+          "note": "",
+          "source_note": "",
+          "source_page": 5,
+          "audio": null,
+          "speaker_reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "unit-4",
+      "number": 4,
+      "title": "Days, months and birthdays",
+      "source_lessons": [
+        4,
+        8
+      ],
+      "groups": [
+        {
+          "id": "u4-g1",
+          "title": "Days of the week",
+          "intro": "The seven days, starting with Monday."
+        },
+        {
+          "id": "u4-g2",
+          "title": "Months of the year",
+          "intro": "The twelve months, in order."
+        },
+        {
+          "id": "u4-g3",
+          "title": "Birthdays",
+          "intro": "Asking when someone's birthday is, and answering."
+        }
+      ],
+      "items": [
+        {
+          "id": "u4-16",
+          "group": "u4-g1",
+          "creole": "Lindi",
+          "english": "Monday",
+          "variants": [],
+          "translation_source": "book",
+          "note": "",
+          "source_note": "",
+          "source_page": 10,
+          "audio": null,
+          "speaker_reviewed": false
+        },
+        {
+          "id": "u4-17",
+          "group": "u4-g1",
+          "creole": "Mardi",
+          "english": "Tuesday",
+          "variants": [],
+          "translation_source": "book",
+          "note": "",
+          "source_note": "",
+          "source_page": 10,
+          "audio": null,
+          "speaker_reviewed": false
+        },
+        {
+          "id": "u4-18",
+          "group": "u4-g1",
+          "creole": "Mærkrédi",
+          "english": "Wednesday",
+          "variants": [],
+          "translation_source": "book",
+          "note": "",
+          "source_note": "",
+          "source_page": 10,
+          "audio": null,
+          "speaker_reviewed": false
+        },
+        {
+          "id": "u4-19",
+          "group": "u4-g1",
+          "creole": "Jœdi",
+          "english": "Thursday",
+          "variants": [],
+          "translation_source": "book",
+          "note": "",
+          "source_note": "",
+          "source_page": 10,
+          "audio": null,
+          "speaker_reviewed": false
+        },
+        {
+          "id": "u4-20",
+          "group": "u4-g1",
+          "creole": "Vendrédi",
+          "english": "Friday",
+          "variants": [],
+          "translation_source": "book",
+          "note": "",
+          "source_note": "",
+          "source_page": 10,
+          "audio": null,
+          "speaker_reviewed": false
+        },
+        {
+          "id": "u4-21",
+          "group": "u4-g1",
+          "creole": "Sammdi",
+          "english": "Saturday",
+          "variants": [],
+          "translation_source": "book",
+          "note": "",
+          "source_note": "",
+          "source_page": 10,
+          "audio": null,
+          "speaker_reviewed": false
+        },
+        {
+          "id": "u4-22",
+          "group": "u4-g1",
+          "creole": "Dimansh",
+          "english": "Sunday",
+          "variants": [],
+          "translation_source": "book",
+          "note": "",
+          "source_note": "",
+          "source_page": 10,
+          "audio": null,
+          "speaker_reviewed": false
+        },
+        {
+          "id": "u4-02",
+          "group": "u4-g2",
+          "creole": "Janvyé",
+          "english": "January",
+          "variants": [],
+          "translation_source": "book",
+          "note": "",
+          "source_note": "",
+          "source_page": 6,
+          "audio": null,
+          "speaker_reviewed": false
+        },
+        {
+          "id": "u4-03",
+          "group": "u4-g2",
+          "creole": "Fèvriyé",
+          "english": "February",
+          "variants": [],
+          "translation_source": "book",
+          "note": "",
+          "source_note": "",
+          "source_page": 6,
+          "audio": null,
+          "speaker_reviewed": false
+        },
+        {
+          "id": "u4-04",
+          "group": "u4-g2",
+          "creole": "Mars",
+          "english": "March",
+          "variants": [],
+          "translation_source": "book",
+          "note": "",
+          "source_note": "",
+          "source_page": 6,
+          "audio": null,
+          "speaker_reviewed": false
+        },
+        {
+          "id": "u4-05",
+          "group": "u4-g2",
+          "creole": "Avri",
+          "english": "April",
+          "variants": [],
+          "translation_source": "book",
+          "note": "",
+          "source_note": "",
+          "source_page": 6,
+          "audio": null,
+          "speaker_reviewed": false
+        },
+        {
+          "id": "u4-06",
+          "group": "u4-g2",
+          "creole": "Mé",
+          "english": "May",
+          "variants": [],
+          "translation_source": "book",
+          "note": "",
+          "source_note": "",
+          "source_page": 6,
+          "audio": null,
+          "speaker_reviewed": false
+        },
+        {
+          "id": "u4-07",
+          "group": "u4-g2",
+          "creole": "Jin",
+          "english": "June",
+          "variants": [],
+          "translation_source": "book",
+          "note": "",
+          "source_note": "",
+          "source_page": 6,
+          "audio": null,
+          "speaker_reviewed": false
+        },
+        {
+          "id": "u4-08",
+          "group": "u4-g2",
+          "creole": "Jilyèt",
+          "english": "July",
+          "variants": [],
+          "translation_source": "book",
+          "note": "",
+          "source_note": "",
+          "source_page": 6,
+          "audio": null,
+          "speaker_reviewed": false
+        },
+        {
+          "id": "u4-09",
+          "group": "u4-g2",
+          "creole": "Aout",
+          "english": "August",
+          "variants": [],
+          "translation_source": "book",
+          "note": "",
+          "source_note": "",
+          "source_page": 6,
+          "audio": null,
+          "speaker_reviewed": false
+        },
+        {
+          "id": "u4-10",
+          "group": "u4-g2",
+          "creole": "Sèptenm",
+          "english": "September",
+          "variants": [],
+          "translation_source": "book",
+          "note": "",
+          "source_note": "",
+          "source_page": 6,
+          "audio": null,
+          "speaker_reviewed": false
+        },
+        {
+          "id": "u4-11",
+          "group": "u4-g2",
+          "creole": "Oktòb",
+          "english": "October",
+          "variants": [],
+          "translation_source": "book",
+          "note": "",
+          "source_note": "",
+          "source_page": 6,
+          "audio": null,
+          "speaker_reviewed": false
+        },
+        {
+          "id": "u4-12",
+          "group": "u4-g2",
+          "creole": "Novenm",
+          "english": "November",
+          "variants": [],
+          "translation_source": "book",
+          "note": "",
+          "source_note": "",
+          "source_page": 6,
+          "audio": null,
+          "speaker_reviewed": false
+        },
+        {
+          "id": "u4-13",
+          "group": "u4-g2",
+          "creole": "Désenm",
+          "english": "December",
+          "variants": [],
+          "translation_source": "book",
+          "note": "",
+          "source_note": "",
+          "source_page": 6,
+          "audio": null,
+          "speaker_reviewed": false
+        },
+        {
+          "id": "u4-01",
+          "group": "u4-g3",
+          "creole": "Mwa",
+          "english": "Month",
+          "variants": [],
+          "translation_source": "book",
+          "note": "",
+          "source_note": "",
+          "source_page": 6,
+          "audio": null,
+          "speaker_reviewed": false
+        },
+        {
+          "id": "u4-14",
+          "group": "u4-g3",
+          "creole": "Çé kan tô fèt?",
+          "english": "When is your birthday?",
+          "variants": [],
+          "translation_source": "book",
+          "note": "",
+          "source_note": "",
+          "source_page": 6,
+          "audio": null,
+          "speaker_reviewed": false
+        },
+        {
+          "id": "u4-15",
+          "group": "u4-g3",
+          "creole": "Mo fèt çé…",
+          "english": "My birthday is…",
+          "variants": [
+            "Mô fèt çé…"
+          ],
+          "translation_source": "book",
+          "note": "The book spells the first word both ways. Finish the phrase with a date.",
+          "source_note": "The word list prints Mo; the dialogue on the same page prints Mô. The glossary (p. 52) gives mô for \"my\".",
+          "source_page": 6,
+          "audio": null,
+          "speaker_reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "unit-5",
+      "number": 5,
+      "title": "Family",
+      "source_lessons": [
+        5
+      ],
+      "groups": [
+        {
+          "id": "u5-g1",
+          "title": "Close family",
+          "intro": "The word for family, then parents, brother and sister."
+        },
+        {
+          "id": "u5-g2",
+          "title": "Children, women and men",
+          "intro": "Some of these words have two meanings in English."
+        },
+        {
+          "id": "u5-g3",
+          "title": "Grandparents and cousins",
+          "intro": "A few more people in the family."
+        }
+      ],
+      "items": [
+        {
+          "id": "u5-01",
+          "group": "u5-g1",
+          "creole": "Famiy",
+          "english": "Family",
+          "variants": [],
+          "translation_source": "book",
+          "note": "",
+          "source_note": "",
+          "source_page": 7,
+          "audio": null,
+          "speaker_reviewed": false
+        },
+        {
+          "id": "u5-02",
+          "group": "u5-g1",
+          "creole": "Mær",
+          "english": "Mother",
+          "variants": [
+            "Moman"
+          ],
+          "translation_source": "book",
+          "note": "*Mær* is “mother” and *moman* is “mom”.",
+          "source_note": "The book prints Mær (moman): Mother (mom).",
+          "source_page": 7,
+          "audio": null,
+          "speaker_reviewed": false,
+          "english_also": [
+            "mom"
+          ],
+          "forms_differ": true
+        },
+        {
+          "id": "u5-03",
+          "group": "u5-g1",
+          "creole": "Pær",
+          "english": "Father",
+          "variants": [
+            "Popa"
+          ],
+          "translation_source": "book",
+          "note": "*Pær* is “father” and *popa* is “dad”.",
+          "source_note": "The book prints Pær (popa): Father (dad).",
+          "source_page": 7,
+          "audio": null,
+          "speaker_reviewed": false,
+          "english_also": [
+            "dad"
+          ],
+          "forms_differ": true
+        },
+        {
+          "id": "u5-04",
+          "group": "u5-g1",
+          "creole": "Frær",
+          "english": "Brother",
+          "variants": [],
+          "translation_source": "book",
+          "note": "Æ is as in English “apple”.",
+          "source_note": "",
+          "source_page": 7,
+          "audio": null,
+          "speaker_reviewed": false
+        },
+        {
+          "id": "u5-05",
+          "group": "u5-g1",
+          "creole": "Sœr",
+          "english": "Sister",
+          "variants": [],
+          "translation_source": "book",
+          "note": "The book says the sound Œ has no English equivalent.",
+          "source_note": "See p. 1 for Œ.",
+          "source_page": 7,
+          "audio": null,
+          "speaker_reviewed": false
+        },
+        {
+          "id": "u5-06",
+          "group": "u5-g2",
+          "creole": "Zenfan",
+          "english": "Child",
+          "variants": [
+            "Piti"
+          ],
+          "translation_source": "book",
+          "note": "",
+          "source_note": "",
+          "source_page": 7,
+          "audio": null,
+          "speaker_reviewed": false
+        },
+        {
+          "id": "u5-07",
+          "group": "u5-g2",
+          "creole": "Fiy",
+          "english": "Daughter, girl",
+          "variants": [],
+          "translation_source": "book",
+          "note": "",
+          "source_note": "",
+          "source_page": 7,
+          "audio": null,
+          "speaker_reviewed": false
+        },
+        {
+          "id": "u5-08",
+          "group": "u5-g2",
+          "creole": "Garçon",
+          "english": "Son, boy",
+          "variants": [],
+          "translation_source": "book",
+          "note": "Ç sounds like s.",
+          "source_note": "",
+          "source_page": 7,
+          "audio": null,
+          "speaker_reviewed": false
+        },
+        {
+          "id": "u5-13",
+          "group": "u5-g2",
+          "creole": "Fenm",
+          "english": "Wife, woman",
+          "variants": [],
+          "translation_source": "book",
+          "note": "",
+          "source_note": "",
+          "source_page": 7,
+          "audio": null,
+          "speaker_reviewed": false
+        },
+        {
+          "id": "u5-14",
+          "group": "u5-g2",
+          "creole": "Nonm",
+          "english": "Man",
+          "variants": [],
+          "translation_source": "book",
+          "note": "",
+          "source_note": "",
+          "source_page": 7,
+          "audio": null,
+          "speaker_reviewed": false
+        },
+        {
+          "id": "u5-09",
+          "group": "u5-g3",
+          "creole": "Gran-mær",
+          "english": "Grandmother",
+          "variants": [
+            "Gran-moman"
+          ],
+          "translation_source": "book",
+          "note": "*Gran-mær* is “grandmother” and *gran-moman* is “grandma”.",
+          "source_note": "The book prints Gran-mær/gran-moman: Grandmother/grandma.",
+          "source_page": 7,
+          "audio": null,
+          "speaker_reviewed": false,
+          "english_also": [
+            "grandma"
+          ],
+          "forms_differ": true
+        },
+        {
+          "id": "u5-10",
+          "group": "u5-g3",
+          "creole": "Gran-pær",
+          "english": "Grandfather",
+          "variants": [
+            "Gran-popa"
+          ],
+          "translation_source": "book",
+          "note": "*Gran-pær* is “grandfather” and *gran-popa* is “grandpa”.",
+          "source_note": "The book prints Gran-pær/gran-popa: Grandfather/grandpa.",
+          "source_page": 7,
+          "audio": null,
+          "speaker_reviewed": false,
+          "english_also": [
+            "grandpa"
+          ],
+          "forms_differ": true
+        },
+        {
+          "id": "u5-11",
+          "group": "u5-g3",
+          "creole": "Kouzin",
+          "english": "Cousin (m.)",
+          "variants": [],
+          "translation_source": "book",
+          "note": "A male cousin. (m.) is short for masculine, which here means male. A female cousin is *kouzinn*.",
+          "source_note": "The book prints Kouzin/kouzinn: Cousin (m.)/cousin (f.).",
+          "source_page": 7,
+          "audio": null,
+          "speaker_reviewed": false,
+          "forms_differ": true,
+          "related": [
+            "u5-12"
+          ]
+        },
+        {
+          "id": "u5-12",
+          "group": "u5-g3",
+          "creole": "Kouzinn",
+          "english": "Cousin (f.)",
+          "variants": [],
+          "translation_source": "book",
+          "note": "A female cousin. (f.) is short for feminine, which here means female. A male cousin is *kouzin*.",
+          "source_note": "The book prints Kouzin/kouzinn: Cousin (m.)/cousin (f.).",
+          "source_page": 7,
+          "audio": null,
+          "speaker_reviewed": false,
+          "forms_differ": true,
+          "related": [
+            "u5-11"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unit-6",
+      "number": 6,
+      "title": "Food and simple sentences",
+      "source_lessons": [
+        17
+      ],
+      "groups": [
+        {
+          "id": "u6-g1",
+          "title": "Eating and cooking",
+          "intro": "Three things you do with food, and one meal."
+        },
+        {
+          "id": "u6-g2",
+          "title": "Food and drink",
+          "intro": "Four words from the book's conversations."
+        },
+        {
+          "id": "u6-g3",
+          "title": "How food tastes",
+          "intro": "Three words that describe food."
+        },
+        {
+          "id": "u6-g4",
+          "title": "Simple sentences",
+          "intro": "Three short sentences from the book's conversations. The book doesn't translate them, so the English here still needs to be checked by a fluent speaker. They are not in the quiz."
+        }
+      ],
+      "items": [
+        {
+          "id": "u6-01",
+          "group": "u6-g1",
+          "creole": "Manjé",
+          "english": "To eat",
+          "variants": [
+            "Manj"
+          ],
+          "translation_source": "book",
+          "note": "The book lists two forms of this word but doesn't explain here when to use each.",
+          "source_note": "",
+          "source_page": 19,
+          "audio": null,
+          "speaker_reviewed": false
+        },
+        {
+          "id": "u6-02",
+          "group": "u6-g1",
+          "creole": "Bwa",
+          "english": "To drink",
+          "variants": [],
+          "translation_source": "book",
+          "note": "",
+          "source_note": "",
+          "source_page": 19,
+          "audio": null,
+          "speaker_reviewed": false
+        },
+        {
+          "id": "u6-03",
+          "group": "u6-g1",
+          "creole": "Kwi",
+          "english": "To cook",
+          "variants": [],
+          "translation_source": "book",
+          "note": "",
+          "source_note": "",
+          "source_page": 19,
+          "audio": null,
+          "speaker_reviewed": false
+        },
+        {
+          "id": "u6-04",
+          "group": "u6-g1",
+          "creole": "Soupé",
+          "english": "Supper",
+          "variants": [],
+          "translation_source": "book",
+          "note": "",
+          "source_note": "",
+          "source_page": 19,
+          "audio": null,
+          "speaker_reviewed": false
+        },
+        {
+          "id": "u6-05",
+          "group": "u6-g2",
+          "creole": "dolo",
+          "english": "water",
+          "variants": [],
+          "translation_source": "book",
+          "note": "",
+          "source_note": "From the dialogue. The English is on p. 1.",
+          "source_page": 19,
+          "audio": null,
+          "speaker_reviewed": false
+        },
+        {
+          "id": "u6-06",
+          "group": "u6-g2",
+          "creole": "diri",
+          "english": "rice",
+          "variants": [],
+          "translation_source": "book",
+          "note": "",
+          "source_note": "From the dialogue. The English is in the glossary, p. 29.",
+          "source_page": 19,
+          "audio": null,
+          "speaker_reviewed": false
+        },
+        {
+          "id": "u6-07",
+          "group": "u6-g2",
+          "creole": "zariko",
+          "english": "beans",
+          "variants": [],
+          "translation_source": "book",
+          "note": "The same word also means “zydeco”, the music.",
+          "source_note": "From the dialogue. The glossary (p. 69) prints: beans; zydeco. Lesson 15 (p. 17) prints only: Zydeco.",
+          "source_page": 19,
+          "audio": null,
+          "speaker_reviewed": false,
+          "english_also": [
+            "zydeco"
+          ]
+        },
+        {
+          "id": "u6-08",
+          "group": "u6-g2",
+          "creole": "gombo",
+          "english": "gumbo",
+          "variants": [],
+          "translation_source": "book",
+          "note": "It can also mean “okra”.",
+          "source_note": "From the dialogue. The glossary gives \"gumbo\" on p. 36 and \"okra\" on p. 33.",
+          "source_page": 19,
+          "audio": null,
+          "speaker_reviewed": false,
+          "english_also": [
+            "okra"
+          ]
+        },
+        {
+          "id": "u6-09",
+          "group": "u6-g3",
+          "creole": "Dou",
+          "english": "Sweet",
+          "variants": [],
+          "translation_source": "book",
+          "note": "",
+          "source_note": "The book prints Dou/anmær: Sweet/bitter.",
+          "source_page": 19,
+          "audio": null,
+          "speaker_reviewed": false
+        },
+        {
+          "id": "u6-10",
+          "group": "u6-g3",
+          "creole": "Salé",
+          "english": "Salty",
+          "variants": [],
+          "translation_source": "book",
+          "note": "",
+          "source_note": "The book prints Salé/fad: Salty/bland.",
+          "source_page": 19,
+          "audio": null,
+          "speaker_reviewed": false
+        },
+        {
+          "id": "u6-11",
+          "group": "u6-g3",
+          "creole": "Pimenté",
+          "english": "Spicy",
+          "variants": [],
+          "translation_source": "book",
+          "note": "",
+          "source_note": "",
+          "source_page": 19,
+          "audio": null,
+          "speaker_reviewed": false
+        },
+        {
+          "id": "u6-12",
+          "group": "u6-g4",
+          "creole": "Vwala tô gombo.",
+          "english": "Here is your gumbo.",
+          "variants": [],
+          "translation_source": "derived",
+          "note": "The English is not printed in the book. It was worked out from the book's glossary.",
+          "source_note": "Worked out word by word from the book's glossary (and Vwala…, \"Here is…\", on p. 4; tô, p. 66; gombo, p. 36).",
+          "source_page": 19,
+          "audio": null,
+          "speaker_reviewed": false
+        },
+        {
+          "id": "u6-13",
+          "group": "u6-g4",
+          "creole": "To mèt ça avè diri?",
+          "english": "Do you put that with rice?",
+          "variants": [],
+          "translation_source": "derived",
+          "note": "The English is not printed in the book. It was worked out from the book's glossary.",
+          "source_note": "Worked out word by word from the book's glossary (to, p. 66; mèt, p. 51; ça, p. 26; avè, p. 21; diri, p. 29).",
+          "source_page": 19,
+          "audio": null,
+          "speaker_reviewed": false
+        },
+        {
+          "id": "u6-14",
+          "group": "u6-g4",
+          "creole": "To pe pa manjé zariko san diri.",
+          "english": "You can’t eat beans without rice.",
+          "variants": [],
+          "translation_source": "derived",
+          "note": "The English is not printed in the book. It was worked out from the book's glossary.",
+          "source_note": "Worked out word by word from the book's glossary (to, p. 66; pe, p. 56; pa, p. 55; manjé, p. 50; zariko, p. 69; san, p. 61; diri, p. 29).",
+          "source_page": 19,
+          "audio": null,
+          "speaker_reviewed": false
+        }
+      ]
+    }
+  ]
+}

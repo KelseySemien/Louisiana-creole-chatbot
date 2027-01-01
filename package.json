@@ -1,0 +1,8 @@
+{
+  "name": "kouri-vini-learning-app",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  }
+}

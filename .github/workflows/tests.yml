@@ -8,13 +8,22 @@ permissions:
   contents: read
 
 jobs:
-  pytest:
+  app:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - run: node --test
+
+  legacy:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install "nltk>=3.8" pytest
+      - run: pip install -r legacy/requirements.txt pytest
       - run: python -m nltk.downloader punkt punkt_tab stopwords
-      - run: pytest -v tests
+      - run: pytest -v legacy/tests

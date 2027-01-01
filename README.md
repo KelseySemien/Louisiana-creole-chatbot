@@ -1,114 +1,92 @@
-# 🗣️ Louisiana Creole Translator Chatbot
+# Learn Kouri-Vini
 
-A closed-domain, rule-based chatbot that translates English phrases into Louisiana Creole. Designed as a language preservation tool, this chatbot provides reliable translations for common phrases, numbers, days, months, and essential vocabulary.
+A small web app that teaches first words and phrases in Louisiana Creole
+(Kouri-Vini) to complete beginners.
 
-## 📋 Project Overview
+## What it does
 
-Louisiana Creole is a severely endangered language with a limited corpus of digitized resources. This chatbot aims to support language preservation by providing an accessible, easy-to-use translation tool. The system operates within a well-defined scope: mapping user-provided English text to corresponding Creole translations.
+- **Six units**, 92 words and phrases: sounds and numbers, greetings, where
+  you're from and what you do, days and months, family, and food.
+- **Lessons** that introduce 3 to 5 words at a time, with a sound guide at the
+  start of Unit 1.
+- **Flashcards**, Creole first or English first. Cards marked "Still learning"
+  come back.
+- **Quizzes** of 10 questions, with multiple choice and typed answers. Scoring
+  80% opens the next unit.
+- **Progress** saved in your browser. There are no accounts, and nothing is sent
+  anywhere.
 
-- **Domain:** Closed-domain (specializes exclusively in English → Creole translation)
-- **Dataset:** 183 curated translation pairs covering greetings, numbers, time, prepositions, and essential verbs
-- **Approach:** Rule-based NLP with NLTK preprocessing (tokenization, stopword removal, stemming)
-- **Accessibility:** Packaged as a standalone Windows executable (no Python installation required)
+## Run it on your computer
 
+You need [Python](https://www.python.org/downloads/), which is used here only to
+serve the files. In a terminal, from this folder:
 
-## 🚀 How to Run
+```
+python -m http.server 8000
+```
 
-### Option 1: Run the Executable (Windows)
+Then open <http://localhost:8000>. Press Ctrl+C in the terminal to stop.
 
-1. Download the standalone executable from the project repository.
-2. Double-click `translator_nltk.exe` to launch the chatbot.
-3. Type English phrases at the prompt and receive Creole translations.
+Double-clicking `index.html` won't work, because browsers block pages opened that
+way from loading the lesson file.
 
-### Option 2: Run from Source Code (Python)
+## Where the content comes from
 
-**Prerequisites:**
-- Python 3.7+
-- NLTK 3.8.0+
+All the Creole comes from *Ti Liv Kréyòl: A Louisiana Creole Primer* (1st edition,
+2017) by N.A. Wendte, Oliver Mayeux and Herbert Wiltz, who dedicated it to the
+public domain. A copy is in `sources/`. The authors were not involved in this app
+and have not endorsed it.
 
-**Installation:**
+Do not add content from the 2020 second edition. Its terms are non-commercial.
 
-```bash
-# Clone the repository
-git clone https://github.com/KelseySemien/louisiana-creole-chatbot.git
-cd louisiana-creole-chatbot
+## Current limitations
 
-# Install dependencies
-pip install -r requirements.txt
+- **No fluent speaker has reviewed the content yet.** Every item is marked
+  `speaker_reviewed: false`.
+- Three sentences in Unit 6 have English worked out from the book's glossary,
+  because the book doesn't translate them. They are labelled in the app and left
+  out of quizzes.
+- There is no audio.
+- The app follows one book's spelling. Other communities spell and say things
+  differently.
+- The sound guide leaves out the book's table of nasal vowels, which has no
+  example words.
+- Progress stays in one browser and doesn't move between devices.
 
-# Download NLTK data (first time only)
-python -c "import nltk; nltk.download('punkt')"
-python -c "import nltk; nltk.download('stopwords')"
+## Next steps
 
-# Run the chatbot
-python src/translator_nltk.py
+1. Have a fluent speaker fill in `data/review-list.csv`.
+2. Make the corrections in `data/lessons.json`.
+3. Add recordings by speakers. The `audio` field is ready, but the app doesn't
+   play audio yet.
 
+## How the project is organized
 
-💬 How to Use the Chatbot
-Interaction:
+| Path | What it is |
+|---|---|
+| `index.html`, `css/`, `js/` | The app. Plain HTML, CSS and JavaScript |
+| `data/lessons.json` | All the lesson content |
+| `data/review-list.csv` | The same content as a sheet for a reviewer |
+| `scripts/make-review-list.mjs` | Rebuilds the review sheet after a content change |
+| `tests/` | Tests for the app |
+| `legacy/` | The original course project, a Python translator with unverified translations |
 
-Type an English phrase and press Enter.
+After changing `data/lessons.json`, run:
 
-The chatbot will respond with the Creole translation.
+```
+node scripts/make-review-list.mjs
+```
 
-Confidence indicators:
+## Run the tests
 
-✓ = High confidence (exact or partial phrase match)
+With [Node.js](https://nodejs.org/) 22 or newer:
 
-? = Medium confidence (word-by-word translation)
+```
+node --test
+```
 
+See `legacy/README.md` for the original project's tests.
 
-Built-in Commands:
+## License
 
-Command	Action
-help	Display a sample of supported phrases
-stats	Show translation statistics (total pairs, cache hits)
-quit or exit	Exit the chatbot
-
-🧠 How It Works
-The chatbot employs a multi-tiered matching strategy:
-
-Exact Match: Searches for the entire user input against known phrases.
-
-Partial Phrase Match: Finds known multi-word expressions within longer sentences.
-
-Word-by-Word Translation: Translates individual recognized words and concatenates them.
-
-Preprocessing with NLTK:
-
-Tokenization (word_tokenize)
-
-Stopword removal (common English words)
-
-Stemming (PorterStemmer)
-
-📊 Dataset
-The translation dataset (data/translations.json) contains 183 translation pairs covering:
-
-Category	Examples
-Greetings	"hello" → "Bonjour", "thank you" → "Mèsi"
-Numbers	"one" → "Enn", "ten" → "Dis"
-Days/Months	"monday" → "Lindi", "january" → "Janvié"
-Time	"today" → "Jordi", "morning" → "Granmatin"
-Essential Verbs	"to go" → "aller", "to eat" → "manger"
-Complete Sentences	"today is monday" → "Jodi sé lendi"
-Expanding the Dataset:
-Users can add new translation pairs by editing data/translations.json in the same format ("English phrase": "Creole translation").
-
-🛠️ Technologies Used
-Python 3.7+ - Core programming language
-
-NLTK (Natural Language Toolkit) - Tokenization, stopword removal, stemming
-
-JSON - Dataset storage and loading
-
-PyInstaller - Packaging as standalone executable
-
-🔮 Future Improvements
-Add audio pronunciation guides for Creole words
-
-Expand dataset to 500+ translation pairs
-
-Implement interactive language learning exercises
-
-Create a web-based interface (Flask/Streamlit)
+The code is under the MIT License. The book is in the public domain.
